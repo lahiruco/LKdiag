@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/lkdiag-pid", "src-tauri"]
+members = ["crates/lkdiag-adapters", "crates/lkdiag-pid", "src-tauri"]
 exclude = ["data"]
 
 [workspace.package]

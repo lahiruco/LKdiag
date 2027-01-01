@@ -142,27 +142,40 @@ impl Catalogue {
     pub fn list_signals(&self, q: &SignalQuery) -> Result<SignalPage> {
         let lists = self.resolve_vehicle(q.slug.as_deref(), q.year, q.include_shared)?;
         let (from, mut args) = candidates(&lists, q);
-        let total = self
-            .db
-            .prepare_cached(&format!("{from} SELECT count(*) FROM hit"))?
-            .query_row(params_from_iter(args.iter()), |r| r.get(0))?;
+        let filters = args.len();
         args.push(Box::new(q.limit.unwrap_or(100).min(MAX_PAGE)));
         args.push(Box::new(q.offset));
         let n = args.len();
+        // Sorts the short rows first and looks up the details of one page only.
         let sql = format!(
-            "{from} SELECT s.id, s.uid, s.name, s.category, hit.ecu_label, a.tx_id, a.rx_id, a.ext_addr, a.transport,
+            "{from}, page AS (SELECT *, count(*) OVER () AS total FROM hit
+                              ORDER BY status_rank, name COLLATE NOCASE, signal_id LIMIT ?{} OFFSET ?{n})
+             SELECT s.id, s.uid, s.name, s.category, hit.ecu_label, a.tx_id, a.rx_id, a.ext_addr, a.transport,
                     c.service, c.identifier, c.session_in, s.kind, coalesce(o.unit_key, s.unit_key), u.symbol,
                     hit.list_rank, hit.status_rank, hit.confirmed_years, hit.suggested_metric, hit.poll_interval_s,
-                    o.signal_id IS NOT NULL
-             FROM hit JOIN signal s ON s.id=hit.signal_id JOIN command c ON c.id=s.command_id
+                    o.signal_id IS NOT NULL, hit.total
+             FROM page hit JOIN signal s ON s.id=hit.signal_id JOIN command c ON c.id=s.command_id
              JOIN ecu_address a ON a.id=c.address_id LEFT JOIN signal_override o ON o.signal_id=s.id
              LEFT JOIN unit u ON u.key=coalesce(o.unit_key, s.unit_key)
-             ORDER BY hit.status_rank, s.name COLLATE NOCASE, s.id LIMIT ?{} OFFSET ?{n}",
+             ORDER BY hit.status_rank, s.name COLLATE NOCASE, s.id",
             n - 1
         );
         let mut st = self.db.prepare_cached(&sql)?;
-        let rows = st.query_map(params_from_iter(args.iter()), |r| Ok((r.get::<_, i64>(0)?, summary(r, &lists)?)))?;
+        let mut total = None;
+        let rows = st.query_map(params_from_iter(args.iter()), |r| {
+            total = Some(r.get(21)?);
+            Ok((r.get::<_, i64>(0)?, summary(r, &lists)?))
+        })?;
         let mut rows: Vec<(i64, SignalSummary)> = rows.collect::<rusqlite::Result<_>>()?;
+        // A page past the end has no row to carry the total.
+        let total = match total {
+            Some(t) => t,
+            None if q.offset == 0 => 0,
+            None => self
+                .db
+                .prepare_cached(&format!("{from} SELECT count(*) FROM hit"))?
+                .query_row(params_from_iter(args[..filters].iter()), |r| r.get(0))?,
+        };
         let ids: Vec<i64> = rows.iter().map(|(id, _)| *id).collect();
         let mut flags = self.flags(&ids, &lists)?;
         for (id, s) in &mut rows {
@@ -349,18 +362,22 @@ fn candidates(lists: &[ResolvedList], q: &SignalQuery) -> (String, Args) {
         Some(Status::Confirmed) => " WHERE status_rank=1",
         Some(Status::Unconfirmed) => " WHERE status_rank=2",
     };
+    let address = if wh.contains(" a.") || wh.contains("(a.") {
+        " CROSS JOIN command c ON c.id=s.command_id CROSS JOIN ecu_address a ON a.id=c.address_id"
+    } else {
+        ""
+    };
     // With min() in the select list, SQLite takes the other columns from the row that holds the minimum.
     let sql = format!(
         "WITH list(vehicle_id, list_rank) AS (VALUES {}),
          hit AS (SELECT * FROM (
-            SELECT vs.signal_id, list.list_rank, vs.ecu_label, vs.confirmed_years, vs.suggested_metric, vs.poll_interval_s,
+            SELECT vs.signal_id, s.name, list.list_rank, vs.ecu_label, vs.confirmed_years, vs.suggested_metric, vs.poll_interval_s,
                    CASE WHEN vs.status='standard' THEN 0
                         WHEN vs.status='confirmed' AND NOT (?1 IS NOT NULL AND vs.debug_filter IS NOT NULL
                              AND year_match(vs.debug_filter, ?1)) THEN 1 ELSE 2 END AS status_rank,
                    min(list.list_rank * 10 + CASE vs.status WHEN 'unconfirmed' THEN 1 ELSE 0 END)
             FROM list CROSS JOIN vehicle_signal vs ON vs.vehicle_id=list.vehicle_id
-            CROSS JOIN signal s ON s.id=vs.signal_id CROSS JOIN command c ON c.id=s.command_id
-            CROSS JOIN ecu_address a ON a.id=c.address_id
+            CROSS JOIN signal s ON s.id=vs.signal_id{address}
             WHERE vs.is_hidden=0 AND (?1 IS NULL OR vs.year_filter IS NULL OR year_match(vs.year_filter, ?1)){wh}
             GROUP BY vs.signal_id){status})",
         values.join(",")

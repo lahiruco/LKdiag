@@ -54,6 +54,8 @@ impl Catalogue {
         // `immutable` lets SQLite skip locking: the file never changes while the app runs.
         let uri = format!("file:{}?mode=ro&immutable=1", uri_path(path));
         let db = Connection::open_with_flags(uri, OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_URI)?;
+        // Reads through memory instead of one system call per page.
+        db.pragma_update(None, "mmap_size", 256 * 1024 * 1024)?;
         let found: String = db.query_row("SELECT value FROM meta WHERE key='schema_version'", [], |r| r.get(0))?;
         if found.split('.').next().and_then(|v| v.parse().ok()) != Some(SCHEMA_VERSION) {
             return Err(CatalogueError::Version { found });

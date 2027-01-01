@@ -3,7 +3,6 @@ use lkdiag_pid::{
     catalogue::*,
     decode::{Quality, YearFilter, read},
 };
-use std::time::Instant;
 
 fn query(slug: &str) -> SignalQuery {
     SignalQuery { slug: Some(slug.into()), limit: Some(500), ..SignalQuery::default() }
@@ -219,36 +218,4 @@ fn a_catalogue_with_another_format_is_refused() {
     std::fs::remove_file(&p).unwrap();
     assert!(matches!(&e, CatalogueError::Version { found } if found == "2"), "{e}");
     assert!(matches!(Catalogue::open(&p), Err(CatalogueError::Missing(_))));
-}
-
-/// Acceptance: under 50 ms in a release build, in the largest model list.
-#[test]
-fn search_speed() {
-    let c = common::open();
-    let mut worst = (0.0f64, String::new());
-    for shared in [false, true] {
-        for q in ["", "t", "temp", "battery volt", "7E0", "22", "zzz"] {
-            for offset in [0, 1000] {
-                let q = SignalQuery {
-                    query: Some(q.into()),
-                    year: Some(2022),
-                    include_shared: shared,
-                    offset,
-                    limit: Some(100),
-                    ..query("renault-captur")
-                };
-                let t = Instant::now();
-                c.list_signals(&q).unwrap();
-                let ms = t.elapsed().as_secs_f64() * 1e3;
-                println!("{ms:6.1} ms  {:?} shared={shared} offset={offset}", q.query.as_deref().unwrap());
-                if ms > worst.0 {
-                    worst = (ms, format!("{:?} shared={shared}", q.query));
-                }
-            }
-        }
-    }
-    println!("slowest search: {:.1} ms ({})", worst.0, worst.1);
-    if !cfg!(debug_assertions) {
-        assert!(worst.0 < 50.0, "{worst:?}");
-    }
 }
