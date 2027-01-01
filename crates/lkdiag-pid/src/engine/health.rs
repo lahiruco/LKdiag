@@ -44,6 +44,21 @@ impl RequestHealth {
         }
     }
 
+    /// The pause that the current state adds between two requests.
+    pub fn pause(&self) -> Duration {
+        match self.health {
+            Health::NoReply | Health::Refused(_) => RETRY,
+            _ => Duration::ZERO,
+        }
+    }
+
+    /// Lets a healthy request go ahead now.
+    pub fn wake(&mut self, now: Duration) {
+        if self.health == Health::Ok {
+            self.not_before = self.not_before.min(now);
+        }
+    }
+
     /// `interval` is the normal time between two requests.
     pub fn record(&mut self, outcome: &Outcome, now: Duration, interval: Duration) {
         if !matches!(outcome, Outcome::Timeout | Outcome::BusError(_)) {

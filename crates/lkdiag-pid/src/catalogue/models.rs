@@ -1,5 +1,8 @@
 //! What the catalogue returns. Serialised in camelCase; TypeScript types are generated from here.
-use crate::decode::{DecodeSpec, Labels};
+use crate::{
+    decode::{DecodeSpec, Labels},
+    engine::Address,
+};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -96,6 +99,8 @@ pub struct SignalQuery {
     pub query: Option<String>,
     pub category: Option<String>,
     pub status: Option<Status>,
+    /// Only these signals, for example those of a watchlist.
+    pub uids: Option<Vec<String>>,
     /// A request or reply ID such as 7E0, or a module name.
     pub module: Option<String>,
     #[ts(optional, as = "Option<u32>")]
@@ -227,4 +232,15 @@ pub struct SignalDetail {
 pub struct Definition {
     pub spec: DecodeSpec,
     pub labels: Labels,
+}
+
+/// How to ask for one signal, and what comes back.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SignalRequest {
+    pub to: Address,
+    pub service: u8,
+    pub identifier: Vec<u8>,
+    /// Diagnostic session the module must be in. `None` for the default one.
+    pub session: Option<u8>,
+    pub definition: Definition,
 }

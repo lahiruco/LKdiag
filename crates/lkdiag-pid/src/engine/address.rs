@@ -74,12 +74,23 @@ impl Address {
     }
 
     /// The module, whatever reply ID is expected.
-    pub(crate) fn module(&self) -> ModuleKey {
+    pub fn module(&self) -> ModuleKey {
         (self.bus, self.tx, self.ext)
     }
 }
 
-pub(crate) type ModuleKey = (Bus, u32, Option<u8>);
+/// Bus, request ID and extended address.
+pub type ModuleKey = (Bus, u32, Option<u8>);
+
+impl Bus {
+    /// An ID as the catalogue writes it.
+    pub fn id_text(self, id: u32) -> String {
+        match self {
+            Self::Can11 => format!("{id:03X}"),
+            Self::Can29 => format!("{id:08X}"),
+        }
+    }
+}
 
 impl fmt::Display for Address {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

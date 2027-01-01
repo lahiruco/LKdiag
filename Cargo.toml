@@ -10,6 +10,7 @@ rust-version = "1.92"
 publish = false
 
 [workspace.dependencies]
+lkdiag-adapters = { path = "crates/lkdiag-adapters" }
 lkdiag-pid = { path = "crates/lkdiag-pid" }
 rusqlite = { version = "0.44", features = ["bundled", "functions", "fallible_uint"] }
 serde = { version = "1", features = ["derive"] }

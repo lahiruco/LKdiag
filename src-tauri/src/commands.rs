@@ -4,9 +4,9 @@ use lkdiag_pid::catalogue::*;
 use std::sync::PoisonError;
 use tauri::State;
 
-type Reply<T> = std::result::Result<T, AppError>;
+pub type Reply<T> = std::result::Result<T, AppError>;
 
-fn with<T>(state: &AppState, f: impl FnOnce(&Catalogue) -> Result<T>) -> Reply<T> {
+pub fn with<T>(state: &AppState, f: impl FnOnce(&Catalogue) -> Result<T>) -> Reply<T> {
     let catalogue = state.catalogue.as_ref().map_err(Clone::clone)?;
     // The catalogue is read-only, so a panic elsewhere cannot have left it half-changed.
     let catalogue = catalogue.lock().unwrap_or_else(PoisonError::into_inner);

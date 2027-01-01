@@ -22,6 +22,26 @@ different modules stay separate, each with the CAN ID it came from.
 - After three timeouts a request is asked every 10 seconds. Refusals 11, 12 and 31 end it. 33 is shown as locked.
 - An open session gets `3E 80` every 2 seconds, and is closed with `10 01`, also when the connection ends.
 
+## Polling (`crates/lkdiag-pid/src/live`)
+
+- Signals that come in one reply share one request. Each starts from the interval the catalogue suggests. Fast halves it,
+  Slow makes it four times longer. Nothing is asked more than 10 times per second.
+- If the adapter cannot keep up, all intervals grow by the same factor (`stretch`). The rate on screen is measured.
+- A request without a usable reply gives an empty sample with the reason. An old value is never repeated.
+- Standard values are asked from the module that says it has them. What the car does not list is not asked.
+- If the catalogue gives no reply ID and several modules answer, the one with data and the lowest ID is used. Its ID is
+  shown, logged and remembered for that vehicle.
+- Each DID is asked on its own. Asking several in one request is allowed by the gate but not built.
+
+## Logs (`crates/lkdiag-pid/src/store`)
+
+Logs and watchlists are in `~/Library/Application Support/com.lahiruco.lkdiag/lkdiag.sqlite`. Each log keeps the full
+definitions it used. If LKdiag closes during a log, the log is closed at its last saved value at the next start; at most
+the last half second is lost. A VIN is never read or stored.
+
+Exports go to `Documents/LKdiag` as CSV with a JSON file beside it. In the wide layout, values with a text label show the
+label. Times are UTC.
+
 ## Adapters
 
 | Adapter | State |

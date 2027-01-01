@@ -1,5 +1,8 @@
 use super::*;
-use crate::decode::{DecodeSpec, Labels};
+use crate::{
+    decode::{DecodeSpec, Labels},
+    engine::{Address, Bus},
+};
 use rusqlite::{OptionalExtension, Row, ToSql, named_params, params_from_iter};
 use std::collections::HashMap;
 
@@ -297,6 +300,52 @@ impl Catalogue {
         Ok(Definition { spec, labels })
     }
 
+    /// Everything the request engine needs to read one signal.
+    pub fn request(&self, uid: &str) -> Result<SignalRequest> {
+        let hex = |t: Option<String>| t.map(|t| u32::from_str_radix(&t, 16)).transpose();
+        let definition = self.definition(uid)?;
+        let row: [Option<String>; 9] = self
+            .db
+            .prepare_cached(
+                "SELECT a.transport, a.tx_id, a.rx_id, a.ext_addr, a.tester_addr, c.service, c.identifier, c.session_in,
+                        CAST(c.force_flow_control AS TEXT)
+                 FROM signal s JOIN command c ON c.id=s.command_id JOIN ecu_address a ON a.id=c.address_id
+                 WHERE s.uid=?1",
+            )?
+            .query_row([uid], |r| {
+                let mut row: [Option<String>; 9] = Default::default();
+                for (i, cell) in row.iter_mut().enumerate() {
+                    *cell = r.get(i)?;
+                }
+                Ok(row)
+            })?;
+        let [transport, tx, rx, ext, tester, service, identifier, session, flow] = row;
+        let parse = || -> std::result::Result<Option<SignalRequest>, std::num::ParseIntError> {
+            let bus = match transport.as_deref() {
+                Some("can11") => Bus::Can11,
+                Some("can29") => Bus::Can29,
+                _ => return Ok(None),
+            };
+            let identifier = identifier.unwrap_or_default();
+            let bytes = (0..identifier.len() / 2).map(|i| u8::from_str_radix(&identifier[2 * i..2 * i + 2], 16));
+            Ok(Some(SignalRequest {
+                to: Address {
+                    bus,
+                    tx: hex(tx)?.unwrap_or_default(),
+                    rx: hex(rx)?,
+                    ext: hex(ext)?.map(|b| b as u8),
+                    tester: hex(tester)?.map(|b| b as u8),
+                    force_flow_control: flow.as_deref() == Some("1"),
+                },
+                service: hex(service)?.unwrap_or_default() as u8,
+                identifier: bytes.collect::<std::result::Result<_, _>>()?,
+                session: hex(session)?.map(|b| b as u8),
+                definition,
+            }))
+        };
+        parse().ok().flatten().ok_or(CatalogueError::NoTransport)
+    }
+
     /// Flags of these signals. Flags that belong to one vehicle count only when it is in `lists`.
     fn flags(&self, ids: &[i64], lists: &[ResolvedList]) -> Result<HashMap<i64, Vec<Flag>>> {
         let mut out: HashMap<i64, Vec<Flag>> = HashMap::new();
@@ -355,6 +404,10 @@ fn candidates(lists: &[ResolvedList], q: &SignalQuery) -> (String, Args) {
         wh += &format!(
             " AND (a.tx_id={p} COLLATE NOCASE OR a.rx_id={p} COLLATE NOCASE OR vs.ecu_label={p} COLLATE NOCASE)"
         );
+    }
+    if let Some(uids) = &q.uids {
+        let p = arg(&mut args, Box::new(serde_json::to_string(uids).unwrap_or_default()));
+        wh += &format!(" AND s.uid IN (SELECT value FROM json_each({p}))");
     }
     let status = match q.status {
         None => "",

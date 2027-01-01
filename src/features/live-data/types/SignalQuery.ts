@@ -10,6 +10,10 @@ export type SignalQuery = { slug?: string, year?: number,
  */
 includeShared?: boolean, query?: string, category?: string, status?: Status, 
 /**
+ * Only these signals, for example those of a watchlist.
+ */
+uids?: Array<string>, 
+/**
  * A request or reply ID such as 7E0, or a module name.
  */
 module?: string, offset?: number, limit?: number, };

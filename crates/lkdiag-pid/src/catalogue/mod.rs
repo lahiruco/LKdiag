@@ -23,6 +23,8 @@ pub enum CatalogueError {
     UnknownVehicle(String),
     #[error("This definition is no longer in the catalogue.")]
     UnknownSignal,
+    #[error("LKdiag cannot reach this module yet.")]
+    NoTransport,
     #[error("The PID catalogue could not be read: {0}")]
     Db(#[from] rusqlite::Error),
 }
@@ -35,6 +37,7 @@ impl CatalogueError {
             Self::Version { .. } => "catalogue_version",
             Self::UnknownVehicle(_) => "unknown_vehicle",
             Self::UnknownSignal => "unknown_signal",
+            Self::NoTransport => "no_transport",
             Self::Db(_) => "catalogue_read",
         }
     }

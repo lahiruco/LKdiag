@@ -1,4 +1,4 @@
-use lkdiag_pid::catalogue::CatalogueError;
+use lkdiag_pid::{catalogue::CatalogueError, engine::TransportError, live::WorkerGone, store::StoreError};
 use serde::Serialize;
 
 /// What every command returns on failure: a stable code and a sentence for the user.
@@ -11,5 +11,23 @@ pub struct AppError {
 impl From<CatalogueError> for AppError {
     fn from(e: CatalogueError) -> Self {
         Self { code: e.code(), message: e.to_string() }
+    }
+}
+
+impl From<StoreError> for AppError {
+    fn from(e: StoreError) -> Self {
+        Self { code: e.code(), message: e.to_string() }
+    }
+}
+
+impl From<TransportError> for AppError {
+    fn from(e: TransportError) -> Self {
+        Self { code: "adapter", message: e.to_string() }
+    }
+}
+
+impl From<WorkerGone> for AppError {
+    fn from(e: WorkerGone) -> Self {
+        Self { code: "not_connected", message: e.to_string() }
     }
 }

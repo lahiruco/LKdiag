@@ -1,7 +1,7 @@
 //! Port of the pack's reference decoder (data/lkdiag-pid-pack/reference/src/lib.rs).
 
 /// How to turn bits of a reply into a value. Mirrors the `signal` table.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
 pub struct DecodeSpec {
     pub bit_offset: usize,
     pub bit_length: usize,
