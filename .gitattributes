@@ -1,0 +1,3 @@
+data/lkdiag-pid-pack/source/** -text linguist-vendored
+data/lkdiag-pid-pack/tests/golden_vectors.jsonl -text linguist-vendored
+src/features/live-data/types/** linguist-generated

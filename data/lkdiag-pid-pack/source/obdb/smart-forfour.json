@@ -1,0 +1,518 @@
+{ "commands": [
+{ "hdr": "740", "rax": "760", "fcm1": true, "dbg": true, "cmd": {"22": "4B04"}, "freq": 0.25, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_VSS", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "0188"}, "freq": 600, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_SVC_LEVEL", "path": "Details", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Service level"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "01A0"}, "freq": 60, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_TRIP_START_DIST", "path": "Trips", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance at trip start"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "01A2"}, "freq": 60, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_TRIP_START_TIME", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "seconds" }, "name": "Time at trip start"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "0203"}, "freq": 600, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_SVC_DIST", "path": "Details", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance to next service"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "0204"}, "freq": 600, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_SVC_DAYS", "path": "Details", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Days to next service"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "0207"}, "freq": 30, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "200C"}, "freq": 20, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_AAT", "path": "Climate", "fmt": {"bix": 16, "len": 16, "max": 6513.5, "min": -40, "div": 10, "add": -40, "unit": "celsius" }, "name": "Outside temperature"}
+  ]},
+{ "hdr": "743", "rax": "763", "dbg": true, "cmd": {"22": "2104"}, "freq": 60, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_TRIP_TIME", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "seconds" }, "name": "Trip time"}
+  ]},
+{ "hdr": "745", "rax": "765", "fcm1": true, "dbg": true, "cmd": {"21": "25"}, "freq": 10, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_DRIVER_LOCKED", "path": "Doors", "fmt": { "len": 8, "max": 1, "unit": "yesno" }, "name": "Driver door locked"}
+  ]},
+{ "hdr": "745", "rax": "765", "fcm1": true, "dbg": true, "cmd": {"21": "74"}, "freq": 60, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_TP_1",          "path": "Tires", "fmt": {"bix": 64,  "len": 16, "max": 49151.25,             "mul": 0.75,             "unit": "kilopascal" }, "name": "Tire sensor 1 pressure"},
+    {"id": "FORFOUR_TP_2",          "path": "Tires", "fmt": {"bix": 80,  "len": 16, "max": 49151.25,             "mul": 0.75,             "unit": "kilopascal" }, "name": "Tire sensor 2 pressure"},
+    {"id": "FORFOUR_TP_3",          "path": "Tires", "fmt": {"bix": 96,  "len": 16, "max": 49151.25,             "mul": 0.75,             "unit": "kilopascal" }, "name": "Tire sensor 3 pressure"},
+    {"id": "FORFOUR_TP_4",          "path": "Tires", "fmt": {"bix": 112, "len": 16, "max": 49151.25,             "mul": 0.75,             "unit": "kilopascal" }, "name": "Tire sensor 4 pressure"},
+    {"id": "FORFOUR_TT_1",          "path": "Tires", "fmt": {"bix": 128, "len": 8,  "max": 225,      "min": -30,              "add": -30, "unit": "celsius"    }, "name": "Tire sensor 1 temperature"},
+    {"id": "FORFOUR_TT_2",          "path": "Tires", "fmt": {"bix": 136, "len": 8,  "max": 225,      "min": -30,              "add": -30, "unit": "celsius"    }, "name": "Tire sensor 2 temperature"},
+    {"id": "FORFOUR_TT_3",          "path": "Tires", "fmt": {"bix": 144, "len": 8,  "max": 225,      "min": -30,              "add": -30, "unit": "celsius"    }, "name": "Tire sensor 3 temperature"},
+    {"id": "FORFOUR_TT_4",          "path": "Tires", "fmt": {"bix": 152, "len": 8,  "max": 225,      "min": -30,              "add": -30, "unit": "celsius"    }, "name": "Tire sensor 4 temperature"},
+    {"id": "FORFOUR_TPMS_LOWBAT_4", "path": "Tires", "fmt": {"bix": 172, "len": 1,  "max": 1,                                             "unit": "yesno"      }, "name": "Tire sensor 4 battery low"},
+    {"id": "FORFOUR_TPMS_LOWBAT_3", "path": "Tires", "fmt": {"bix": 173, "len": 1,  "max": 1,                                             "unit": "yesno"      }, "name": "Tire sensor 3 battery low"},
+    {"id": "FORFOUR_TPMS_LOWBAT_2", "path": "Tires", "fmt": {"bix": 174, "len": 1,  "max": 1,                                             "unit": "yesno"      }, "name": "Tire sensor 2 battery low"},
+    {"id": "FORFOUR_TPMS_LOWBAT_1", "path": "Tires", "fmt": {"bix": 175, "len": 1,  "max": 1,                                             "unit": "yesno"      }, "name": "Tire sensor 1 battery low"}
+  ]},
+{ "hdr": "745", "rax": "765", "fcm1": true, "dbg": true, "cmd": {"21": "79"}, "freq": 60, "filter": { "from": 2014 },
+  "signals": [
+    {"id": "FORFOUR_TPMS_MISSING_4", "path": "Tires", "fmt": {"bix": 204, "len": 1, "max": 1, "unit": "yesno" }, "name": "Tire sensor 4 missing"},
+    {"id": "FORFOUR_TPMS_MISSING_3", "path": "Tires", "fmt": {"bix": 205, "len": 1, "max": 1, "unit": "yesno" }, "name": "Tire sensor 3 missing"},
+    {"id": "FORFOUR_TPMS_MISSING_2", "path": "Tires", "fmt": {"bix": 206, "len": 1, "max": 1, "unit": "yesno" }, "name": "Tire sensor 2 missing"},
+    {"id": "FORFOUR_TPMS_MISSING_1", "path": "Tires", "fmt": {"bix": 207, "len": 1, "max": 1, "unit": "yesno" }, "name": "Tire sensor 1 missing"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "2004"}, "freq": 1, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_INVERTER_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 2047, "div": 32, "unit": "volts" }, "name": "High-voltage system voltage at the power electronics"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "7001"}, "freq": 1, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_CLT_FAN", "path": "Climate", "fmt": { "len": 8, "max": 255, "unit": "percent" }, "name": "Coolant fan duty"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "700E"}, "freq": 5, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_INVERTER_T", "path": "Drivetrain", "fmt": { "len": 24, "max": 32727, "min": -40, "mul": 19531, "div": 10000000, "add": -40, "unit": "celsius" }, "name": "Power electronics temperature"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "700F"}, "freq": 5, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_STATOR_T_1", "path": "Drivetrain", "fmt": { "len": 24, "max": 32727, "min": -40, "mul": 19531, "div": 10000000, "add": -40, "unit": "celsius" }, "name": "Electric motor stator temperature, sensor 1"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "7010"}, "freq": 5, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_STATOR_T_2", "path": "Drivetrain", "fmt": { "len": 24, "max": 32727, "min": -40, "mul": 19531, "div": 10000000, "add": -40, "unit": "celsius" }, "name": "Electric motor stator temperature, sensor 2"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "7033"}, "freq": 1, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_DCDC_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 32767, "div": 2, "unit": "volts" }, "name": "High-voltage system voltage at the DC/DC converter"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "503A"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_A_2", "path": "Battery", "fmt": { "len": 16, "max": 3895.9375, "min": -200, "div": 16, "add": -200, "unit": "amps" }, "name": "Mains current, phase 2"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "503B"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_A_3", "path": "Battery", "fmt": { "len": 16, "max": 3895.9375, "min": -200, "div": 16, "add": -200, "unit": "amps" }, "name": "Mains current, phase 3"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "503F"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_V_12", "path": "Battery", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "volts" }, "name": "Mains voltage, phases 1-2"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5041"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_V_23", "path": "Battery", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "volts" }, "name": "Mains voltage, phases 2-3"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5042"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_V_31", "path": "Battery", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "volts" }, "name": "Mains voltage, phases 3-1"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5049"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_HZ", "path": "Battery", "fmt": { "len": 16, "max": 521.9921, "min": 10, "div": 128, "add": 10, "unit": "hertz" }, "name": "Mains frequency"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "504A"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_P", "path": "Battery", "fmt": { "len": 16, "max": 45.5349, "min": -20, "div": 1000, "add": -20, "unit": "kilowatts" }, "name": "Mains active power"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5062"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_GND_R", "path": "Battery", "fmt": { "len": 16, "max": 32.7669, "min": -32.768, "div": 1000, "add": -32.768, "unit": "scalar" }, "name": "Mains ground resistance"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5064"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_LEAK_DIAG", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Leakage diagnostic code"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5065"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_LEAK_DC", "path": "Battery", "fmt": { "len": 16, "max": 32.7669, "min": -32.768, "div": 1000, "add": -32.768, "unit": "scalar" }, "name": "Leakage DC current"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5066"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_LEAK_HF10", "path": "Battery", "fmt": { "len": 16, "max": 32.7669, "min": -32.768, "div": 1000, "add": -32.768, "unit": "scalar" }, "name": "Leakage current, 10 kilohertz"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5067"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_LEAK_HF", "path": "Battery", "fmt": { "len": 16, "max": 32.7669, "min": -32.768, "div": 1000, "add": -32.768, "unit": "scalar" }, "name": "Leakage high-frequency current"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5068"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_LEAK_LF", "path": "Battery", "fmt": { "len": 16, "max": 32.7669, "min": -32.768, "div": 1000, "add": -32.768, "unit": "scalar" }, "name": "Leakage low-frequency current"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "5070"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_MAINS_A_LIMIT", "path": "Battery", "fmt": { "len": 16, "max": 32.7669, "min": -32.768, "div": 1000, "add": -32.768, "unit": "scalar" }, "name": "Mains current limit"}
+  ]},
+{ "hdr": "792", "rax": "793", "dbg": true, "cmd": {"22": "7303"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_OBL_V",  "path": "Battery", "fmt": {            "len": 16, "max": 5990.4, "div": 10,   "nullmax": 5990.4, "unit": "volts"     }, "name": "Charger mains voltage"},
+    {"id": "FORFOUR_OBL_A1", "path": "Battery", "fmt": {"bix": 48,  "len": 16, "max": 5990.4, "div": 10,   "nullmax": 5990.4, "unit": "amps"      }, "name": "Charger mains current, phase 1"},
+    {"id": "FORFOUR_OBL_A2", "path": "Battery", "fmt": {"bix": 64,  "len": 16, "max": 5990.4, "div": 10,   "nullmax": 5990.4, "unit": "amps"      }, "name": "Charger mains current, phase 2"},
+    {"id": "FORFOUR_OBL_P1", "path": "Battery", "fmt": {"bix": 96,  "len": 16, "max": 29.952, "div": 2000, "nullmax": 29.952, "unit": "kilowatts" }, "name": "Charger power 1"},
+    {"id": "FORFOUR_OBL_P2", "path": "Battery", "fmt": {"bix": 112, "len": 16, "max": 29.952, "div": 2000, "nullmax": 29.952, "unit": "kilowatts" }, "name": "Charger power 2"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "02"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_HV_CONT_LEFT", "path": "Battery", "fmt": {           "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "HV contactor cycles remaining"},
+    {"id": "FORFOUR_HV_CONT_MAX",  "path": "Battery", "fmt": {"bix": 32, "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "HV contactor cycles, maximum"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "04"}, "freq": 30, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_HV_T_MIN", "path": "Battery", "fmt": {           "len": 16, "max": 511.9843, "min": -512, "div": 64, "sign": true, "unit": "celsius" }, "name": "HV battery temperature, minimum"},
+    {"id": "FORFOUR_HV_T_MAX", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 511.9843, "min": -512, "div": 64, "sign": true, "unit": "celsius" }, "name": "HV battery temperature, maximum"},
+    {"id": "FORFOUR_HV_T_AVG", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 511.9843, "min": -512, "div": 64, "sign": true, "unit": "celsius" }, "name": "HV battery temperature, average"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "07"}, "freq": 5, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_CELL_V_MIN",        "path": "Battery",    "fmt": {            "len": 16, "max": 63.999,                                  "div": 1024,               "unit": "volts"  }, "name": "Lowest cell voltage"},
+    {"id": "FORFOUR_CELL_V_MAX",        "path": "Battery",    "fmt": {"bix": 16,  "len": 16, "max": 63.999,                                  "div": 1024,               "unit": "volts"  }, "name": "Highest cell voltage"},
+    {"id": "FORFOUR_HV_LINK_V",         "path": "Battery",    "fmt": {"bix": 32,  "len": 16, "max": 1023.9843,                               "div": 64,                 "unit": "volts"  }, "name": "HV link voltage"},
+    {"id": "FORFOUR_HV_CELL_SUM_V",     "path": "Battery",    "fmt": {"bix": 48,  "len": 16, "max": 1023.9843,                               "div": 64,                 "unit": "volts"  }, "name": "Sum of cell voltages"},
+    {"id": "FORFOUR_HV_V",              "path": "Battery",    "fmt": {"bix": 64,  "len": 16, "max": 1023.9843,                               "div": 64,                 "unit": "volts"  }, "name": "HV battery voltage",                     "suggestedMetric": "tractionBatteryVoltage"},
+    {"id": "FORFOUR_HV_A",              "path": "Battery",    "fmt": {"bix": 80,  "len": 16, "max": 1024,      "min": -1023.9687, "mul": -1, "div": 32,   "sign": true, "unit": "amps"   }, "name": "HV battery current",                     "suggestedMetric": "tractionBatteryCurrent"},
+    {"id": "FORFOUR_HV_CONTACTOR",      "path": "Battery",    "fmt": {"bix": 96,  "len": 8,  "max": 3,                                                                  "unit": "scalar" }, "name": "HV contactor state"},
+    {"id": "FORFOUR_HV_INTERLOCK_PLUG", "path": "Battery",    "fmt": {"bix": 104, "len": 8,  "max": 1,                                                                  "unit": "yesno"  }, "name": "HV plug interlock closed"},
+    {"id": "FORFOUR_HV_INTERLOCK_SVC",  "path": "Battery",    "fmt": {"bix": 112, "len": 8,  "max": 1,                                                                  "unit": "yesno"  }, "name": "Service interlock closed"},
+    {"id": "FORFOUR_MOTOR_RPM",         "path": "Drivetrain", "fmt": {"bix": 136, "len": 16, "max": 32767.5,                                 "div": 2,                  "unit": "rpm"    }, "name": "Motor speed"},
+    {"id": "FORFOUR_EV_MODE",           "path": "Battery",    "fmt": {"bix": 168, "len": 8,  "max": 7,                                                                  "unit": "scalar" }, "name": "Battery operating mode"},
+    {"id": "FORFOUR_12V_V_BMS",         "path": "Electrical", "fmt": {"bix": 176, "len": 8,  "max": 31.875,                                  "div": 8,                  "unit": "volts"  }, "name": "12V supply voltage, battery controller"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "08"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_OCV",          "path": "Battery", "fmt": {            "len": 16, "max": 655.35,    "div": 100, "unit": "volts"       }, "name": "HV battery open-circuit voltage"},
+    {"id": "FORFOUR_SOC_REAL_MIN", "path": "Battery", "fmt": {"bix": 16,  "len": 16, "max": 4095.9375, "div": 16,  "unit": "percent"     }, "name": "Real state of charge, minimum"},
+    {"id": "FORFOUR_SOC_REAL_MAX", "path": "Battery", "fmt": {"bix": 32,  "len": 16, "max": 4095.9375, "div": 16,  "unit": "percent"     }, "name": "Real state of charge, maximum"},
+    {"id": "FORFOUR_SOC",          "path": "Battery", "fmt": {"bix": 48,  "len": 16, "max": 4095.9375, "div": 16,  "unit": "percent"     }, "name": "State of charge",                 "suggestedMetric": "stateOfCharge"},
+    {"id": "FORFOUR_CAP_LOSS",     "path": "Battery", "fmt": {"bix": 64,  "len": 16, "max": 4095.9375, "div": 16,  "unit": "percent"     }, "name": "Capacity loss"},
+    {"id": "FORFOUR_CAP_INIT",     "path": "Battery", "fmt": {"bix": 80,  "len": 16, "max": 182.0416,  "div": 360, "unit": "ampereHours" }, "name": "Initial capacity"},
+    {"id": "FORFOUR_CAP_EST",      "path": "Battery", "fmt": {"bix": 96,  "len": 16, "max": 182.0416,  "div": 360, "unit": "ampereHours" }, "name": "Estimated capacity"},
+    {"id": "FORFOUR_OCV_STATE",    "path": "Battery", "fmt": {"bix": 112, "len": 8,  "max": 4,                     "unit": "scalar"      }, "name": "Open-circuit voltage state"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "25"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_SOC_RECAL",   "path": "Battery", "fmt": {          "len": 8,  "max": 3,                    "unit": "scalar"  }, "name": "State of charge recalibration state"},
+    {"id": "FORFOUR_SOC_DISPLAY", "path": "Battery", "fmt": {"bix": 8, "len": 16, "max": 4095.9375, "div": 16, "unit": "percent" }, "name": "State of charge, displayed"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "41"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_CELL_V1",  "path": "Battery.Cells", "fmt": {            "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 1 voltage"},
+    {"id": "FORFOUR_CELL_V2",  "path": "Battery.Cells", "fmt": {"bix": 16,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 2 voltage"},
+    {"id": "FORFOUR_CELL_V3",  "path": "Battery.Cells", "fmt": {"bix": 32,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 3 voltage"},
+    {"id": "FORFOUR_CELL_V4",  "path": "Battery.Cells", "fmt": {"bix": 48,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 4 voltage"},
+    {"id": "FORFOUR_CELL_V5",  "path": "Battery.Cells", "fmt": {"bix": 64,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 5 voltage"},
+    {"id": "FORFOUR_CELL_V6",  "path": "Battery.Cells", "fmt": {"bix": 80,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 6 voltage"},
+    {"id": "FORFOUR_CELL_V7",  "path": "Battery.Cells", "fmt": {"bix": 96,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 7 voltage"},
+    {"id": "FORFOUR_CELL_V8",  "path": "Battery.Cells", "fmt": {"bix": 112, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 8 voltage"},
+    {"id": "FORFOUR_CELL_V9",  "path": "Battery.Cells", "fmt": {"bix": 128, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 9 voltage"},
+    {"id": "FORFOUR_CELL_V10", "path": "Battery.Cells", "fmt": {"bix": 144, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 10 voltage"},
+    {"id": "FORFOUR_CELL_V11", "path": "Battery.Cells", "fmt": {"bix": 160, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 11 voltage"},
+    {"id": "FORFOUR_CELL_V12", "path": "Battery.Cells", "fmt": {"bix": 176, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 12 voltage"},
+    {"id": "FORFOUR_CELL_V13", "path": "Battery.Cells", "fmt": {"bix": 192, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 13 voltage"},
+    {"id": "FORFOUR_CELL_V14", "path": "Battery.Cells", "fmt": {"bix": 208, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 14 voltage"},
+    {"id": "FORFOUR_CELL_V15", "path": "Battery.Cells", "fmt": {"bix": 224, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 15 voltage"},
+    {"id": "FORFOUR_CELL_V16", "path": "Battery.Cells", "fmt": {"bix": 240, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 16 voltage"},
+    {"id": "FORFOUR_CELL_V17", "path": "Battery.Cells", "fmt": {"bix": 256, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 17 voltage"},
+    {"id": "FORFOUR_CELL_V18", "path": "Battery.Cells", "fmt": {"bix": 272, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 18 voltage"},
+    {"id": "FORFOUR_CELL_V19", "path": "Battery.Cells", "fmt": {"bix": 288, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 19 voltage"},
+    {"id": "FORFOUR_CELL_V20", "path": "Battery.Cells", "fmt": {"bix": 304, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 20 voltage"},
+    {"id": "FORFOUR_CELL_V21", "path": "Battery.Cells", "fmt": {"bix": 320, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 21 voltage"},
+    {"id": "FORFOUR_CELL_V22", "path": "Battery.Cells", "fmt": {"bix": 336, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 22 voltage"},
+    {"id": "FORFOUR_CELL_V23", "path": "Battery.Cells", "fmt": {"bix": 352, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 23 voltage"},
+    {"id": "FORFOUR_CELL_V24", "path": "Battery.Cells", "fmt": {"bix": 368, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 24 voltage"},
+    {"id": "FORFOUR_CELL_V25", "path": "Battery.Cells", "fmt": {"bix": 384, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 25 voltage"},
+    {"id": "FORFOUR_CELL_V26", "path": "Battery.Cells", "fmt": {"bix": 400, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 26 voltage"},
+    {"id": "FORFOUR_CELL_V27", "path": "Battery.Cells", "fmt": {"bix": 416, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 27 voltage"},
+    {"id": "FORFOUR_CELL_V28", "path": "Battery.Cells", "fmt": {"bix": 432, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 28 voltage"},
+    {"id": "FORFOUR_CELL_V29", "path": "Battery.Cells", "fmt": {"bix": 448, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 29 voltage"},
+    {"id": "FORFOUR_CELL_V30", "path": "Battery.Cells", "fmt": {"bix": 464, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 30 voltage"},
+    {"id": "FORFOUR_CELL_V31", "path": "Battery.Cells", "fmt": {"bix": 480, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 31 voltage"},
+    {"id": "FORFOUR_CELL_V32", "path": "Battery.Cells", "fmt": {"bix": 496, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 32 voltage"},
+    {"id": "FORFOUR_CELL_V33", "path": "Battery.Cells", "fmt": {"bix": 512, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 33 voltage"},
+    {"id": "FORFOUR_CELL_V34", "path": "Battery.Cells", "fmt": {"bix": 528, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 34 voltage"},
+    {"id": "FORFOUR_CELL_V35", "path": "Battery.Cells", "fmt": {"bix": 544, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 35 voltage"},
+    {"id": "FORFOUR_CELL_V36", "path": "Battery.Cells", "fmt": {"bix": 560, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 36 voltage"},
+    {"id": "FORFOUR_CELL_V37", "path": "Battery.Cells", "fmt": {"bix": 576, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 37 voltage"},
+    {"id": "FORFOUR_CELL_V38", "path": "Battery.Cells", "fmt": {"bix": 592, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 38 voltage"},
+    {"id": "FORFOUR_CELL_V39", "path": "Battery.Cells", "fmt": {"bix": 608, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 39 voltage"},
+    {"id": "FORFOUR_CELL_V40", "path": "Battery.Cells", "fmt": {"bix": 624, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 40 voltage"},
+    {"id": "FORFOUR_CELL_V41", "path": "Battery.Cells", "fmt": {"bix": 640, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 41 voltage"},
+    {"id": "FORFOUR_CELL_V42", "path": "Battery.Cells", "fmt": {"bix": 656, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 42 voltage"},
+    {"id": "FORFOUR_CELL_V43", "path": "Battery.Cells", "fmt": {"bix": 672, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 43 voltage"},
+    {"id": "FORFOUR_CELL_V44", "path": "Battery.Cells", "fmt": {"bix": 688, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 44 voltage"},
+    {"id": "FORFOUR_CELL_V45", "path": "Battery.Cells", "fmt": {"bix": 704, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 45 voltage"},
+    {"id": "FORFOUR_CELL_V46", "path": "Battery.Cells", "fmt": {"bix": 720, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 46 voltage"},
+    {"id": "FORFOUR_CELL_V47", "path": "Battery.Cells", "fmt": {"bix": 736, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 47 voltage"},
+    {"id": "FORFOUR_CELL_V48", "path": "Battery.Cells", "fmt": {"bix": 752, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 48 voltage"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "42"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_CELL_V49", "path": "Battery.Cells", "fmt": {            "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 49 voltage"},
+    {"id": "FORFOUR_CELL_V50", "path": "Battery.Cells", "fmt": {"bix": 16,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 50 voltage"},
+    {"id": "FORFOUR_CELL_V51", "path": "Battery.Cells", "fmt": {"bix": 32,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 51 voltage"},
+    {"id": "FORFOUR_CELL_V52", "path": "Battery.Cells", "fmt": {"bix": 48,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 52 voltage"},
+    {"id": "FORFOUR_CELL_V53", "path": "Battery.Cells", "fmt": {"bix": 64,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 53 voltage"},
+    {"id": "FORFOUR_CELL_V54", "path": "Battery.Cells", "fmt": {"bix": 80,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 54 voltage"},
+    {"id": "FORFOUR_CELL_V55", "path": "Battery.Cells", "fmt": {"bix": 96,  "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 55 voltage"},
+    {"id": "FORFOUR_CELL_V56", "path": "Battery.Cells", "fmt": {"bix": 112, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 56 voltage"},
+    {"id": "FORFOUR_CELL_V57", "path": "Battery.Cells", "fmt": {"bix": 128, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 57 voltage"},
+    {"id": "FORFOUR_CELL_V58", "path": "Battery.Cells", "fmt": {"bix": 144, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 58 voltage"},
+    {"id": "FORFOUR_CELL_V59", "path": "Battery.Cells", "fmt": {"bix": 160, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 59 voltage"},
+    {"id": "FORFOUR_CELL_V60", "path": "Battery.Cells", "fmt": {"bix": 176, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 60 voltage"},
+    {"id": "FORFOUR_CELL_V61", "path": "Battery.Cells", "fmt": {"bix": 192, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 61 voltage"},
+    {"id": "FORFOUR_CELL_V62", "path": "Battery.Cells", "fmt": {"bix": 208, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 62 voltage"},
+    {"id": "FORFOUR_CELL_V63", "path": "Battery.Cells", "fmt": {"bix": 224, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 63 voltage"},
+    {"id": "FORFOUR_CELL_V64", "path": "Battery.Cells", "fmt": {"bix": 240, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 64 voltage"},
+    {"id": "FORFOUR_CELL_V65", "path": "Battery.Cells", "fmt": {"bix": 256, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 65 voltage"},
+    {"id": "FORFOUR_CELL_V66", "path": "Battery.Cells", "fmt": {"bix": 272, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 66 voltage"},
+    {"id": "FORFOUR_CELL_V67", "path": "Battery.Cells", "fmt": {"bix": 288, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 67 voltage"},
+    {"id": "FORFOUR_CELL_V68", "path": "Battery.Cells", "fmt": {"bix": 304, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 68 voltage"},
+    {"id": "FORFOUR_CELL_V69", "path": "Battery.Cells", "fmt": {"bix": 320, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 69 voltage"},
+    {"id": "FORFOUR_CELL_V70", "path": "Battery.Cells", "fmt": {"bix": 336, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 70 voltage"},
+    {"id": "FORFOUR_CELL_V71", "path": "Battery.Cells", "fmt": {"bix": 352, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 71 voltage"},
+    {"id": "FORFOUR_CELL_V72", "path": "Battery.Cells", "fmt": {"bix": 368, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 72 voltage"},
+    {"id": "FORFOUR_CELL_V73", "path": "Battery.Cells", "fmt": {"bix": 384, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 73 voltage"},
+    {"id": "FORFOUR_CELL_V74", "path": "Battery.Cells", "fmt": {"bix": 400, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 74 voltage"},
+    {"id": "FORFOUR_CELL_V75", "path": "Battery.Cells", "fmt": {"bix": 416, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 75 voltage"},
+    {"id": "FORFOUR_CELL_V76", "path": "Battery.Cells", "fmt": {"bix": 432, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 76 voltage"},
+    {"id": "FORFOUR_CELL_V77", "path": "Battery.Cells", "fmt": {"bix": 448, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 77 voltage"},
+    {"id": "FORFOUR_CELL_V78", "path": "Battery.Cells", "fmt": {"bix": 464, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 78 voltage"},
+    {"id": "FORFOUR_CELL_V79", "path": "Battery.Cells", "fmt": {"bix": 480, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 79 voltage"},
+    {"id": "FORFOUR_CELL_V80", "path": "Battery.Cells", "fmt": {"bix": 496, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 80 voltage"},
+    {"id": "FORFOUR_CELL_V81", "path": "Battery.Cells", "fmt": {"bix": 512, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 81 voltage"},
+    {"id": "FORFOUR_CELL_V82", "path": "Battery.Cells", "fmt": {"bix": 528, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 82 voltage"},
+    {"id": "FORFOUR_CELL_V83", "path": "Battery.Cells", "fmt": {"bix": 544, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 83 voltage"},
+    {"id": "FORFOUR_CELL_V84", "path": "Battery.Cells", "fmt": {"bix": 560, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 84 voltage"},
+    {"id": "FORFOUR_CELL_V85", "path": "Battery.Cells", "fmt": {"bix": 576, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 85 voltage"},
+    {"id": "FORFOUR_CELL_V86", "path": "Battery.Cells", "fmt": {"bix": 592, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 86 voltage"},
+    {"id": "FORFOUR_CELL_V87", "path": "Battery.Cells", "fmt": {"bix": 608, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 87 voltage"},
+    {"id": "FORFOUR_CELL_V88", "path": "Battery.Cells", "fmt": {"bix": 624, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 88 voltage"},
+    {"id": "FORFOUR_CELL_V89", "path": "Battery.Cells", "fmt": {"bix": 640, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 89 voltage"},
+    {"id": "FORFOUR_CELL_V90", "path": "Battery.Cells", "fmt": {"bix": 656, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 90 voltage"},
+    {"id": "FORFOUR_CELL_V91", "path": "Battery.Cells", "fmt": {"bix": 672, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 91 voltage"},
+    {"id": "FORFOUR_CELL_V92", "path": "Battery.Cells", "fmt": {"bix": 688, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 92 voltage"},
+    {"id": "FORFOUR_CELL_V93", "path": "Battery.Cells", "fmt": {"bix": 704, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 93 voltage"},
+    {"id": "FORFOUR_CELL_V94", "path": "Battery.Cells", "fmt": {"bix": 720, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 94 voltage"},
+    {"id": "FORFOUR_CELL_V95", "path": "Battery.Cells", "fmt": {"bix": 736, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 95 voltage"},
+    {"id": "FORFOUR_CELL_V96", "path": "Battery.Cells", "fmt": {"bix": 752, "len": 16, "max": 63.999, "div": 1024, "unit": "volts" }, "name": "Cell 96 voltage"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"21": "61"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_CAP_FULL", "path": "Battery", "fmt": {"bix": 48, "len": 16, "max": 91.0194,    "min": -91.0222, "div": 360, "sign": true, "unit": "ampereHours" }, "name": "Usable capacity, full"},
+    {"id": "FORFOUR_SOH",      "path": "Battery", "fmt": {"bix": 64, "len": 8,  "max": 127.5,                       "div": 2,                 "unit": "percent"     }, "name": "State of health",              "suggestedMetric": "stateOfHealth"},
+    {"id": "FORFOUR_BMS_ODO",  "path": "Trips",   "fmt": {"bix": 72, "len": 32, "max": 4294967295,                                            "unit": "kilometers"  }, "name": "Distance, battery controller"}
+  ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"22": "0209"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_ISO_R",       "path": "Battery", "fmt": {"bix": 8,  "len": 16, "max": 65535, "unit": "kiloohms" }, "name": "Isolation resistance, whole car"},
+    {"id": "FORFOUR_ISO_R_HVBAT", "path": "Battery", "fmt": {"bix": 24, "len": 16, "max": 65535, "unit": "kiloohms" }, "name": "Isolation resistance, high-voltage battery"},
+    {"id": "FORFOUR_ISO_R_HV",    "path": "Battery", "fmt": {"bix": 40, "len": 16, "max": 65535, "unit": "kiloohms" }, "name": "Isolation resistance, high-voltage system"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0163"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_BOOST_AIR_T", "path": "Engine", "fmt": {"bix": 48,  "len": 16, "max": 6280,  "min": -273,   "div": 10, "add": -273.1,               "unit": "celsius" }, "name": "Boost air temperature"},
+    {"id": "FORFOUR_BOOST_P",     "path": "Engine", "fmt": {"bix": 120, "len": 16, "max": 32767, "min": -32768,                           "sign": true, "unit": "unknown" }, "name": "Boost pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0168"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EXH_BACK_P", "path": "Engine", "fmt": {            "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "unknown" }, "name": "Exhaust back pressure"},
+    {"id": "FORFOUR_DPF_DIFF_P", "path": "Engine", "fmt": {"bix": 320, "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "unknown" }, "name": "Diesel particulate filter differential pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016B"}, "freq": 30, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_ODO_V2", "path": "Trips", "fmt": {"bix": 288, "len": 16, "max": 131070, "mul": 2, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016F"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FUEL_T", "path": "Fuel", "fmt": {"bix": 128, "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Fuel temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0444"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_DPF_LOAD", "path": "Emissions", "fmt": { "len": 16, "max": 9362, "div": 7, "unit": "percent" }, "name": "Particulate filter fill level"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "140C"}, "freq": 0.25, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_GEAR_140C", "path": "Transmission", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Transmission gear, raw code"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1414"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FLI_1414", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "cmd": {"22": "2001"}, "freq": 5, "filter": { "from": 2014 }, "dbgfilter": { "to": 2016, "from": 2018 },
+  "signals": [
+    {"id": "FORFOUR_ECT", "path": "Engine", "fmt": { "len": 16, "max": 6280.5, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Engine coolant temperature", "suggestedMetric": "engineCoolantTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "cmd": {"22": "2002"}, "freq": 0.25, "filter": { "from": 2014 }, "dbgfilter": { "to": 2016, "from": 2018 },
+  "signals": [
+    {"id": "FORFOUR_RPM", "path": "Engine", "fmt": { "len": 16, "max": 16383.75, "div": 4, "unit": "rpm" }, "name": "Engine speed", "suggestedMetric": "engineSpeed"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2017"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_RADIATOR_T", "path": "Engine", "fmt": { "len": 16, "max": 55327, "mul": 27, "div": 32, "add": 32, "unit": "fahrenheit" }, "name": "Radiator temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2030"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FUEL_TANK_LEVEL", "path": "Fuel", "fmt": { "len": 16, "max": 6549, "mul": 0.099934824, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2071"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FUEL_RAIL_P", "path": "Fuel", "fmt": { "len": 16, "max": 32758, "mul": 0.4998701, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2095"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EOT", "path": "Engine", "fmt": { "len": 8, "max": 290, "min": -54, "mul": 27, "div": 20, "add": -54, "unit": "fahrenheit" }, "name": "Engine oil temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2529"}, "freq": 3600, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_DPF_REGEN_CNT", "path": "Emissions", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Particulate filter regeneration count"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2961"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EGT_PRE_CAT", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2984"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EGT_PRE_SCR", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before SCR catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2BB8"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FUEL_PUMP_DUTY", "path": "Fuel", "fmt": { "len": 8, "max": 100, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Fuel pump duty cycle"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8000"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EXH_P_8000", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Exhaust pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8008"}, "freq": 30, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8010"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_BOOST_P_ABS", "path": "Engine", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Absolute boost pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8018"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_DPF_DP", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Particulate filter differential pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8020"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EGT_PRE_DPF", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before particulate filter"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8022"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_CHG_AIR_T", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Charge air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8028"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_AAT_V2", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Ambient air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8030"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_CHG_AIR_T_V2", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Charge air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8032"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EOT_8032", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8039"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EOT_8039", "path": "Engine", "fmt": { "len": 8, "max": 290, "min": -54, "mul": 27, "div": 20, "add": -54, "unit": "fahrenheit" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "803A"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_RADIATOR_T_803A", "path": "Engine", "fmt": { "len": 16, "max": 30719, "mul": 15, "div": 32, "unit": "celsius" }, "name": "Radiator temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8060"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FUEL_T_8060", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Fuel temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8070"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FUEL_RAIL_P_8070", "path": "Fuel", "fmt": { "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8090"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FLI_8090", "path": "Fuel", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "80B4"}, "freq": 1, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_FUEL_RAIL_P_80B4", "path": "Fuel", "fmt": { "len": 16, "max": 32767, "div": 2, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8E2C"}, "freq": 5, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_EGT_PRE_TURBO", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before turbocharger"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "AC2E"}, "freq": 30, "filter": { "to": 2006 },
+  "signals": [
+    {"id": "FORFOUR_BARO_V2", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3022"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_DCDC_REQ", "path": "Electrical", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "DC/DC activation request"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3023"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_DCDC_V_REQ", "path": "Electrical", "fmt": { "len": 8, "max": 24.75, "min": 12, "div": 20, "add": 12, "unit": "volts" }, "name": "DC/DC voltage request"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3024"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_DCDC_V", "path": "Electrical", "fmt": { "len": 8, "max": 29.5, "min": 4, "div": 10, "add": 4, "unit": "volts" }, "name": "DC/DC output voltage"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3025"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_DCDC_A", "path": "Electrical", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "amps" }, "name": "DC/DC output current"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3045"}, "freq": 1, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_BRAKE_VACUUM_P", "path": "Control", "fmt": { "len": 8, "max": 1.27, "div": 200, "unit": "bars" }, "name": "Brake booster vacuum"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "320C"}, "freq": 60, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_HV_E", "path": "Battery", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "kilowattHours" }, "name": "HV battery available energy"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3301"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_USM_V", "path": "Electrical", "fmt": { "len": 8, "max": 21.2999, "min": 6, "mul": 0.06, "add": 6, "unit": "volts" }, "name": "Power distribution 12V voltage"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3307"}, "freq": 5, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_EV_COOLANT_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Coolant temperature"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3376"}, "freq": 1, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_AC_P", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "bars" }, "name": "Air conditioning refrigerant pressure"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "339D"}, "freq": 5, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_PLUG", "path": "Battery", "fmt": {"bix": 4, "len": 4, "max": 1, "unit": "yesno" }, "name": "Charging plug detected", "suggestedMetric": "pluggedIn"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "33AE"}, "freq": 1, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_AC_CMPR_RPM_SET", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "rpm" }, "name": "Air conditioning compressor speed, requested"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3436"}, "freq": 1, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_AC_CMPR_RPM", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "rpm" }, "name": "Air conditioning compressor speed, actual"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3438"}, "freq": 5, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_AC_CMPR_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Air conditioning compressor temperature"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3451"}, "freq": 30, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_RAW_7E4_3451", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E4 22 3451", "description": "Captured to learn this reply's layout. It may be driving range."}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3494"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_DCDC_P", "path": "Electrical", "fmt": { "len": 16, "max": 655350, "mul": 10, "unit": "watts" }, "name": "DC/DC output power"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3495"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_DCDC_LOAD", "path": "Electrical", "fmt": { "len": 8, "max": 99.21875, "div": 2.56, "nullmax": 99.21875, "unit": "percent" }, "name": "DC/DC load"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "34CB"}, "freq": 10, "filter": { "from": 2017 },
+  "signals": [
+    {"id": "FORFOUR_BLOWER", "path": "Climate", "fmt": { "len": 8, "max": 100, "mul": 2, "unit": "percent" }, "name": "Cabin blower command"}
+  ]}
+],
+"signalGroups": [
+  {"id": "FORFOUR_CELLS_V", "path": "Battery.Cells", "matchingRegex": "FORFOUR_(CELL_V\\d+)", "name": "Cell voltages", "suggestedMetricGroup": "batteryModulesVoltage"}
+]
+}

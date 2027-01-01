@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-${{ runner.arch }}-
+      - name: Check the pack against its manifest
+        run: npm run catalogue:check
+      - name: Build the catalogue
+        run: npm run catalogue && git diff --exit-code
+      - run: npm ci
+      - name: Rust tests
+        run: cargo test --workspace --release --locked -- --nocapture
+      - name: Lint
+        run: cargo fmt --all --check && cargo clippy --workspace --all-targets --release --locked -- -D warnings
+      - name: Generated TypeScript types are up to date
+        run: git add -N . && git diff --exit-code src/features/live-data/types
+      - name: Frontend tests
+        run: npm test
+      - name: Build the app
+        run: npm run tauri build -- --bundles app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LKdiag-intel
+          path: target/release/bundle/macos

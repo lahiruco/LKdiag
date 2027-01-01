@@ -1,0 +1,7 @@
+/target/
+node_modules/
+/dist/
+src-tauri/gen/
+.DS_Store
+# Built from data/lkdiag-pid-pack/source by `npm run catalogue`
+/data/lkdiag-pid-pack/db/*.sqlite

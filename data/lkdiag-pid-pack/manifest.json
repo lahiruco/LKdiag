@@ -1,0 +1,59 @@
+{
+  "pack": "lkdiag-pid-pack",
+  "catalogue_version": "2027.01.01",
+  "schema_version": 1,
+  "snapshot_date": "2027-01-01",
+  "table_rows": {
+    "source_file": 704,
+    "make": 80,
+    "vehicle": 874,
+    "ecu_address": 329,
+    "command": 11060,
+    "unit": 53,
+    "signal": 27296,
+    "enum_value": 1442,
+    "vehicle_signal": 296867,
+    "signal_override": 3,
+    "quality_flag": 7923,
+    "j1939_pgn": 0,
+    "j1939_spn": 0
+  },
+  "vehicle_signals": {
+    "make_shared:unconfirmed": 89983,
+    "model:confirmed": 94317,
+    "model:unconfirmed": 111433,
+    "standard:standard": 1134
+  },
+  "commands_by_transport": {
+    "can11": 9117,
+    "can29": 1941,
+    "kwp2000": 2
+  },
+  "commands_by_service": {
+    "01": 219,
+    "21": 521,
+    "22": 10320
+  },
+  "vehicles": {
+    "make_shared:with data": 62,
+    "model:no data yet": 170,
+    "model:with data": 637,
+    "standard:with data": 1,
+    "year_variant:with data": 4
+  },
+  "quality_flags": {
+    "NO_REPLY_ID (info)": 2185,
+    "NEEDS_SESSION (info)": 1524,
+    "CONFLICT_BETWEEN_MODELS (warning)": 1486,
+    "CONFLICT_IN_SHARED_LIST (warning)": 1172,
+    "UNKNOWN_UNIT (warning)": 747,
+    "FUNCTIONAL_ADDRESS (warning)": 350,
+    "DUPLICATE_SOURCE_ID (info)": 288,
+    "RANGE_UNREACHABLE (warning)": 142,
+    "DIFFERS_FROM_SAE_MIRROR (warning)": 20,
+    "IMPOSSIBLE_POSITION (error)": 4,
+    "EMPTY_RANGE (warning)": 4,
+    "FORMULA_OUTSIDE_RANGE (error)": 1
+  },
+  "signal_uid_digest": "47ee6e5e88d3ef442ced7c27c1d448d79874ae4f64c4fbba5cc7e9d1f7ab95f8"
+}

@@ -1,0 +1,37 @@
+/* LKdiag design tokens. Colour carries meaning only; always pair a status colour with a word. */
+:root {
+  --bg: linear-gradient(160deg, #d6c1ad, #999493);
+  /* Solid on purpose: see-through, the status colours miss 4.5:1 contrast. */
+  --panel: #45403b;
+  --card: #3a3938;
+  --well: #262525;
+  --line: rgb(255 255 255 / 12%);
+  --text: #ffffff;
+  --text-2: rgb(255 255 255 / 72%);
+  --ok: #45cb8b;
+  --warn: #eba24a;
+  --alert: #ff8a8d;
+  --idle: #b3afaa;
+
+  --size-s: 13px;
+  --size-m: 15px;
+  --size-l: 20px;
+  --size-xl: 40px;
+  --radius-panel: 14px;
+  --radius-control: 8px;
+  --space: 8px;
+  --fade: 160ms ease-out;
+
+  color-scheme: dark;
+  font: 400 var(--size-m) / 1.5 "Manrope Variable", system-ui, sans-serif;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--bg) fixed; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

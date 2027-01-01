@@ -1,0 +1,11 @@
+.panel {
+  max-width: 640px;
+  margin: 0 auto;
+  transform: translateY(20vh);
+  padding: calc(4 * var(--space));
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+}
+.panel h1 { margin: 0; font-size: var(--size-xl); font-weight: 600; line-height: 1.2; }
+.panel footer { border-top: 1px solid var(--line); color: var(--text-2); font-size: var(--size-s); }
+.error { color: var(--alert); }

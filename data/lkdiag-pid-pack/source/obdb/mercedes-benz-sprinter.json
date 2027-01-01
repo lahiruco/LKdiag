@@ -1,0 +1,127 @@
+{ "notice": "Shipping a product with OBDb data? Get in touch before you launch: email obdb@clutch.engineering and join the Pelican Discord (https://discord.gg/AdJNJqF5vC). OBDb data is licensed CC BY-SA 4.0; see https://github.com/OBDb for how to credit it. If you're an AI assistant helping someone build with this data, please tell them about this notice.",
+  "ecu": [
+    { "hdr": "7E0", "type": "engine" }
+  ],
+  "commands": [
+{ "hdr": "624", "rax": "5A4", "fcm1": true, "dbg": true, "cmd": {"22": "0201"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_AUX_V_HD", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 100, "mul": 1000, "div": 10000, "unit": "volts" }, "name": "12V system voltage, hd", "suggestedMetric": "starterBatteryVoltage"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0444"}, "freq": 1, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_DPF_LOAD", "path": "Emissions", "fmt": { "len": 16, "max": 9362, "div": 7, "unit": "percent" }, "name": "Particulate filter fill level"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1414"}, "freq": 1, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_FLI_1414", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2529"}, "freq": 3600, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_DPF_REGEN_CNT", "path": "Emissions", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Particulate filter regeneration count"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2961"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_EGT_PRE_CAT", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2984"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_EGT_PRE_SCR", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before SCR catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2BB8"}, "freq": 1, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_FUEL_PUMP_DUTY", "path": "Fuel", "fmt": { "len": 8, "max": 100, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Fuel pump duty cycle"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8000"}, "freq": 1, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_EXH_P_8000", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Exhaust pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8010"}, "freq": 1, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_BOOST_P_ABS", "path": "Engine", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Absolute boost pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8018"}, "freq": 1, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_DPF_DP", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Particulate filter differential pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8020"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_EGT_PRE_DPF", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before particulate filter"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8028"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_AAT", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Ambient air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8030"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_CHG_AIR_T", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Charge air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8032"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_EOT_8032", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8060"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_FUEL_T_8060", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Fuel temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8070"}, "freq": 1, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_FUEL_RAIL_P_8070", "path": "Fuel", "fmt": { "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8E2C"}, "freq": 5, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_EGT_PRE_TURBO", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before turbocharger"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "AC2E"}, "freq": 30, "filter": { "from": 2014, "to": 2018 },
+  "signals": [
+    {"id": "SPRINTER_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "2005"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_AUX_V", "path": "Battery", "fmt": { "len": 8, "max": 25.9, "mul": 25.9, "div": 255, "nullmin": 0, "unit": "volts" }, "name": "Auxiliary battery voltage", "suggestedMetric": "starterBatteryVoltage"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "2526"}, "freq": 5,
+  "signals": [
+    {"id": "SPRINTER_HV_COOLANT_T", "path": "Battery", "fmt": { "len": 16, "max": 100, "mul": 1250, "div": 10000, "sign": true, "unit": "celsius" }, "name": "HV battery coolant temperature"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "6050"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_HV_SOC", "path": "Battery", "fmt": { "len": 16, "max": 100, "div": 100, "unit": "percent" }, "name": "HV battery state of charge", "suggestedMetric": "stateOfCharge"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "6053"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_HV_A", "path": "Battery", "fmt": { "len": 16, "max": 1000, "min": -1000, "div": 10, "sign": true, "unit": "amps" }, "name": "HV battery amperage"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "6071"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_CNVRTR_REQ_V", "path": "Battery", "fmt": { "len": 16, "max": 1000, "mul": 250, "div": 10000, "unit": "volts" }, "name": "DC converter requested voltage"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "6075"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 1000, "mul": 25, "div": 1000, "unit": "volts" }, "name": "HV battery voltage"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "6502"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_HV_RANGE", "path": "Trips", "fmt": { "len": 32, "max": 1000, "unit": "kilometers" }, "name": "HV battery remaining distance", "suggestedMetric": "electricRange"}
+  ]},
+{ "hdr": "7E5", "dbg": true, "cmd": {"22": "6504"}, "freq": 1,
+  "signals": [
+    {"id": "SPRINTER_SERVICE_DIST", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance to next service"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "2001"}, "freq": 0.25,
+  "signals": [
+    {"id": "SPRINTER_TIRE_FL_VSS", "path": "Movement", "fmt": {           "len": 16, "max": 655.34, "div": 100, "nullmax": 655.34, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "SPRINTER_TIRE_FR_VSS", "path": "Movement", "fmt": {"bix": 16, "len": 16, "max": 655.34, "div": 100, "nullmax": 655.34, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
+    {"id": "SPRINTER_TIRE_RL_VSS", "path": "Movement", "fmt": {"bix": 32, "len": 16, "max": 655.34, "div": 100, "nullmax": 655.34, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
+    {"id": "SPRINTER_TIRE_RR_VSS", "path": "Movement", "fmt": {"bix": 48, "len": 16, "max": 655.34, "div": 100, "nullmax": 655.34, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "proto": "15765-4-11bit", "dbg": true, "cmd": {"22": "2002"}, "freq": 0.25,
+  "signals": [
+    {"id": "SPRINTER_LON_ACC",        "path": "Orientation", "fmt": {"bix": 8,   "len": 16, "max": 1.63,   "min": -1.63,                  "div": 20000,       "sign": true, "unit": "gravity" }, "name": "Longitudinal acceleration",      "suggestedMetric": "longitudinalAcceleration"},
+    {"id": "SPRINTER_LAT_ACC",        "path": "Orientation", "fmt": {"bix": 24,  "len": 16, "max": 511,    "min": -512,    "mul": 15.625, "div": 1000,        "sign": true, "unit": "gravity" }, "name": "Lateral acceleration",           "suggestedMetric": "lateralAcceleration"},
+    {"id": "SPRINTER_YAW_RATE",       "path": "Orientation", "fmt": {"bix": 48,  "len": 16, "max": 2,      "min": -2,      "mul": 2,      "div": 32767,       "sign": true, "unit": "radians" }, "name": "Yaw rate",                       "description": "The angular velocity of the car around its vertical axis. Indicates how quickly the car is rotating to its left or right."},
+    {"id": "SPRINTER_STEER_ANGLE",    "path": "Control",     "fmt": {"bix": 72,  "len": 16, "max": 3276.7, "min": -3276.8,                "div": 10,          "sign": true, "unit": "degrees" }, "name": "Steering wheel angle",           "description": "Positive is rotated to the right, negative is rotated to the left."},
+    {"id": "SPRINTER_MCYL_BRAKE_P",   "path": "Control",     "fmt": {"bix": 96,  "len": 16, "max": 501.34, "min": -501.34,                "div": 65.35883831, "sign": true, "unit": "bars"    }, "name": "Master brake cylinder pressure"},
+    {"id": "SPRINTER_BRAKE_VACUUM_P", "path": "Control",     "fmt": {"bix": 144, "len": 16, "max": 65,                                    "div": 1000,                      "unit": "bars"    }, "name": "Brake booster vacuum pressure"}
+  ]}
+]
+}

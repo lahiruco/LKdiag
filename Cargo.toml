@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/lkdiag-pid", "src-tauri"]
+exclude = ["data"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[workspace.dependencies]
+lkdiag-pid = { path = "crates/lkdiag-pid" }
+rusqlite = { version = "0.44", features = ["bundled", "functions", "fallible_uint"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+ts-rs = "12"
+tracing = "0.1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = "thin"
