@@ -27,7 +27,8 @@ Agreed in the design:
 - Several learned reply IDs are possible per request ID, and the log keeps the reply ID of each signal.
 - The panel colour is solid, so that text has enough contrast.
 - No VIN is read. The make is chosen by hand.
-- No trouble codes are read or cleared.
+- No trouble codes are read or cleared. Changed in version 0.2: the [system scan](live-data.md#system-scan-crateslkdiag-pidsrcscan)
+  reads them, as Lahiru asked. Nothing clears them.
 
 Found while building:
 

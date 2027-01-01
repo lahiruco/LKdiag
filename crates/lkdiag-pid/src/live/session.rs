@@ -3,16 +3,18 @@ use super::{
     scheduler::{RequestKey, Scheduler},
 };
 use crate::{
-    catalogue::{Catalogue, CatalogueError, ListRole, SignalDetail, SignalRequest, SignalSummary},
+    catalogue::{Catalogue, CatalogueError, KnownModule, ListRole, SignalDetail, SignalRequest, SignalSummary},
     decode::{self, Quality},
     engine::{
         Address, AnswerKind, Completed, Engine, ModuleKey, Outcome, ReadRequest, SessionPolicy, TransportError,
         Unavailable, discovery::StandardPids, health::Health, nrc,
     },
+    scan::{self, ScanReport, ScanUpdate},
     store::LogWriter,
 };
 use std::{
     collections::{BTreeMap, HashMap, VecDeque},
+    sync::atomic::AtomicBool,
     time::Duration,
 };
 
@@ -270,6 +272,27 @@ impl LiveSession {
                 self.pending.push(sample);
             }
         }
+    }
+
+    /// Looks for modules and reads their fault codes. Polling waits until it is done.
+    pub fn scan(
+        &mut self,
+        known: Vec<KnownModule>,
+        stop: &AtomicBool,
+        on_update: impl FnMut(ScanUpdate),
+    ) -> ScanReport {
+        // Nothing keeps them open during the scan.
+        if let Err(e) = self.engine.close_sessions() {
+            tracing::warn!("{e}");
+        }
+        let targets = scan::targets(known, self.pids.as_ref(), &self.learned);
+        let (report, found) = scan::run(&mut self.engine, &targets, self.pids.as_ref(), stop, on_update);
+        for (module, rx) in found {
+            if self.learned.insert(module, rx) != Some(rx) {
+                self.fresh_replies.push((module, rx));
+            }
+        }
+        report
     }
 
     /// Everything since the last call.

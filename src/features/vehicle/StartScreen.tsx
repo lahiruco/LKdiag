@@ -40,7 +40,8 @@ function ConnectPanel() {
         </dl>
         {i.bus === null && <p className={css.hint}>Switch the ignition on, then connect again. Some cars answer only on their own addresses, so you can also go on.</p>}
         <div className={css.ports}>
-          <Button primary onClick={() => go("signals")}>Choose signals</Button>
+          <Button primary onClick={() => go("scan")}>Scan all systems</Button>
+          <Button onClick={() => go("signals")}>Choose signals</Button>
           <Button onClick={() => void disconnect()}>Disconnect</Button>
         </div>
       </section>

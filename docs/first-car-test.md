@@ -30,13 +30,21 @@ test. If the battery is weak, use a charger.
 3. Change something that should move the value (light, door, temperature), and compare again.
 4. If a value differs, **do not change the formula**. Save the log and note the raw value, year and engine.
 
-## 4. Faults
+## 4. System scan
+
+1. Read all modules with the factory tester first, and save its report.
+2. Run the scan for this model. Compare the modules and codes one by one. A module that LKdiag misses is expected; a code that
+   it shows wrongly is not.
+3. Look at the dashboard. There must be no new warning light, and the factory tester must find no new codes.
+4. Only then tick "Also try the modules of other models of this make" and scan again.
+
+## 5. Faults
 
 1. Switch the ignition off. Values must disappear and say "No reply" or "Connection lost". No old number may stay.
 2. Ignition on, connect again, then pull the adapter out. The app must say so and keep the log.
 3. Look at the dashboard. There must be no new warning light. Read the fault memory with the factory tester before and after.
 
-## 5. Afterwards
+## 6. Afterwards
 
 Save a 5-minute log as CSV and open it. Send the adapter output, the CSV, its JSON file and the notes from step 3.
 

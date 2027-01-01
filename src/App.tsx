@@ -4,16 +4,17 @@ import css from "./App.module.css";
 import { ErrorBoundary } from "./app/ErrorBoundary.tsx";
 import { SettingsDialog } from "./app/SettingsDialog.tsx";
 import { useLoad } from "./app/hooks.ts";
-import { type Screen, useApp } from "./app/store.ts";
+import { type Screen, scanning, useApp, vehicleTitle } from "./app/store.ts";
 import { formatDuration } from "./features/live/format.ts";
 import { LiveBoard } from "./features/live/LiveBoard.tsx";
 import { api } from "./features/live-data/api.ts";
 import { LogsScreen } from "./features/logs/LogsScreen.tsx";
+import { ScanScreen } from "./features/scan/ScanScreen.tsx";
 import { SignalBrowser } from "./features/signals/SignalBrowser.tsx";
 import { StartScreen } from "./features/vehicle/StartScreen.tsx";
 import { Bar, Button, Field, Message, Status } from "./ui/index.tsx";
 
-const TABS: [Screen, string][] = [["start", "Vehicle"], ["signals", "Signals"], ["live", "Live"], ["logs", "Logs"]];
+const TABS: [Screen, string][] = [["start", "Vehicle"], ["scan", "Scan"], ["signals", "Signals"], ["live", "Live"], ["logs", "Logs"]];
 
 export function App() {
   const info = useLoad("info", api.catalogueInfo);
@@ -33,6 +34,7 @@ export function App() {
           ) : (
             <>
               {screen === "start" && <StartScreen />}
+              {screen === "scan" && <ScanScreen />}
               {screen === "signals" && <SignalBrowser />}
               {screen === "live" && <LiveBoard />}
               {screen === "logs" && <LogsScreen />}
@@ -61,7 +63,7 @@ function TopBar() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
   const label = (s: Screen, text: string) => {
-    if (s === "start" && vehicle) return `${vehicle.name}${vehicle.year ? ` ${vehicle.year}` : ""}`;
+    if (s === "start" && vehicle) return vehicleTitle(vehicle);
     return s === "live" && selected.length > 0 ? `${text} (${selected.length})` : text;
   };
   return (
@@ -95,7 +97,10 @@ function ConnectionState() {
     if (!on) return;
     setVoltage(connection.info.voltage);
     // Reading it takes the adapter away from the signals for a moment, so not often.
-    const timer = setInterval(() => api.voltage().then(setVoltage, () => setVoltage(null)), 30_000);
+    const timer = setInterval(() => {
+      // During a scan the adapter is busy, and the question would only wait.
+      if (!scanning(useApp.getState())) void api.voltage().then(setVoltage, () => setVoltage(null));
+    }, 30_000);
     return () => clearInterval(timer);
   }, [on]);
   if (!on) {
@@ -118,6 +123,7 @@ function ConnectionState() {
 
 function LogButton() {
   const { log, startLog, stopLog, connection, selected } = useApp();
+  const busy = useApp(scanning);
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     if (!log) return;
@@ -138,9 +144,9 @@ function LogButton() {
       </Button>
     );
   }
-  const ready = connection.state === "on" && selected.length > 0;
+  const ready = connection.state === "on" && selected.length > 0 && !busy;
   return (
-    <Button disabled={!ready} title={ready ? undefined : "Connect and choose signals first"} onClick={() => void startLog()}>
+    <Button disabled={!ready} title={ready ? undefined : busy ? "A system scan is running" : "Connect and choose signals first"} onClick={() => void startLog()}>
       <Circle size={14} aria-hidden /> Log
     </Button>
   );

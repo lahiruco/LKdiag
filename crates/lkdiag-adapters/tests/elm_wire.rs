@@ -2,15 +2,18 @@
 //! The stand-in and the driver share no code. It does not replace a test with a real adapter.
 use lkdiag_adapters::{Port, elm::Elm};
 use lkdiag_pid::{
+    catalogue::{KnownModule, ListRole},
     engine::{
         Address, Answer, AnswerKind, Bus, Engine, EngineConfig, Outcome, ReadRequest, TransportError, Unavailable,
         discovery::discover,
     },
+    scan::{self, FaultMemory, ScanEnd},
     sim::{Fault, Frame, VirtualCar},
 };
 use std::{
+    collections::HashMap,
     io,
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, atomic::AtomicBool},
     time::Duration,
 };
 
@@ -335,4 +338,66 @@ fn only_known_commands_are_sent() {
         assert!(l.starts_with("AT") || l == "STI" || l == "03222E0055555555", "{l}");
         assert!(!l.starts_with("ATPP") && !l.starts_with("ATMA"), "{l}");
     }
+}
+
+/// A scan changes address with every question, and meets modules that are silent.
+#[test]
+fn a_system_scan_through_the_adapter() {
+    let engine = Address::new(Bus::Can11, 0x7E0, Some(0x7E8));
+    let quiet = Address::new(Bus::Can11, 0x726, Some(0x72E));
+    let bmw = Address { ext: Some(0x12), ..Address::new(Bus::Can11, 0x6F1, Some(0x612)) };
+    let mut chip = Chip::default();
+    let mut add = |a: &Address, request: &str, frames: &[&str]| {
+        let frames = frames.iter().map(|f| (a.rx.unwrap(), hex(f))).collect();
+        chip.car.record(a, &hex(request), frames);
+    };
+    add(&engine, "010C", &["04410C1AF8AAAAAA"]);
+    add(&engine, "19020D", &["100B5902FF030100", "2109017100040000"]);
+    add(&engine, "19010D", &["065901FF000002AA"]);
+    add(&quiet, "19020D", &["035902FFAAAAAAAA"]);
+    add(&bmw, "19020D", &["F10F5902FF480A12"]); // not a valid frame, so the module counts as silent here
+    chip.car.record(
+        &Address::functional(Bus::Can11),
+        &[0x03],
+        vec![(0x7E8, hex("1008430303010420")), (0x7E9, hex("0443010700AAAAAA")), (0x7E8, hex("210171AAAAAAAAAA"))],
+    );
+    chip.car.add_support_masks(Bus::Can11);
+    let (mut e, chip) = connect(chip);
+    let pids = discover(&mut e).unwrap();
+    let known = |a: &Address, replies: Vec<u32>| KnownModule {
+        to: Address { rx: None, ..a.clone() },
+        replies,
+        name: None,
+        list: ListRole::Model,
+    };
+    let list = vec![known(&engine, vec![0x7E8]), known(&quiet, vec![]), known(&bmw, vec![0x612])];
+    let targets = scan::targets(list, pids.as_ref(), &HashMap::new());
+    let mut go = || scan::run(&mut e, &targets, pids.as_ref(), &AtomicBool::new(false), |_| {});
+    let (r, learned) = go();
+    assert_eq!(r.end, ScanEnd::Complete);
+    let found: Vec<_> = r.modules.iter().map(|m| (m.send_id.as_str(), m.memory, m.count)).collect();
+    assert_eq!(
+        found,
+        [
+            ("7E0", FaultMemory::Read, 3),
+            ("726", FaultMemory::Read, 0),
+            ("6F1", FaultMemory::NoReply, 0),
+            ("7E1", FaultMemory::NoReply, 1)
+        ],
+        "{r:?}"
+    );
+    assert_eq!(learned, [((Bus::Can11, 0x726, None), 0x72E)]);
+
+    chip.lock().unwrap().unplugged = true;
+    let (r, _) = go();
+    assert_eq!((r.end, r.modules.len()), (ScanEnd::ConnectionLost, 0));
+}
+
+#[test]
+fn a_car_without_standard_replies_is_asked_at_the_usual_speed() {
+    let (mut e, chip) = connect(Chip::default());
+    assert_eq!(discover(&mut e).unwrap(), None);
+    let a = Address::new(Bus::Can11, 0x6F1, Some(0x612));
+    e.exchange(a, did("2E00"), None).unwrap();
+    assert_eq!(chip.lock().unwrap().protocol, 6, "11 bit, 500 kbit/s");
 }

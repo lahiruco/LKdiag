@@ -195,6 +195,12 @@ impl VirtualCar {
             let frame = single(from, *ext, &[0x50, *session, 0x00, 0x32, 0x01, 0xF4]);
             return self.schedule(at, bus, vec![frame]);
         }
+        // Tester present. A module with a recording did answer, so it is there.
+        if let ([0x3E, 0x00], Some(&from), false) =
+            (&payload[..], self.session_reply.get(&module), self.recordings.contains_key(&key))
+        {
+            return self.schedule(at, bus, vec![single(from, *ext, &[0x7E, 0x00])]);
+        }
         let Some(replies) = self.recordings.get(&key) else { return };
         let turn = if self.dwell.is_zero() { 0 } else { (now.as_millis() / self.dwell.as_millis()) as usize };
         let Some(mut frames) = replies.get(turn % replies.len().max(1)).cloned() else { return };

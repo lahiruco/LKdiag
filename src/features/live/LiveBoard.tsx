@@ -1,8 +1,9 @@
 import { Pause, Play } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useChannel, useWide } from "../../app/hooks.ts";
-import { type LiveTab, buffer, useApp } from "../../app/store.ts";
-import { Bar, Button, Dialog, Message, Segments, Status } from "../../ui/index.tsx";
+import { SessionDialog } from "../../app/SessionDialog.tsx";
+import { type LiveTab, buffer, scanning, useApp } from "../../app/store.ts";
+import { Bar, Button, Message, Segments, Status } from "../../ui/index.tsx";
 import type { SignalSummary } from "../live-data/types/SignalSummary.ts";
 import type { ChannelView } from "./buffer.ts";
 import { Chart, type TimeView } from "./Chart.tsx";
@@ -16,6 +17,7 @@ import { Value } from "./Value.tsx";
 
 export function LiveBoard() {
   const { selected, current, setCurrent, tab, setTab, paused, togglePause, connection, go, connect, changed, setSearch } = useApp();
+  const busy = useApp(scanning);
   const wide = useWide();
   const [sheet, setSheet] = useState(false);
   useEffect(() => {
@@ -62,6 +64,7 @@ export function LiveBoard() {
           {changed.length === 1 ? "This definition changed" : `${changed.length} definitions changed`} in the catalogue: {changed.map((c) => c.name).join(", ")}.
         </Bar>
       )}
+      {busy && <Bar action={<Button onClick={() => go("scan")}>Show the scan</Button>}>A system scan is running. These values stand still until it ends.</Bar>}
       {on && <Permission />}
       <div className={css.board}>
         <section className={css.work}>
@@ -201,18 +204,7 @@ function Permission() {
         <Bar>{count(maker)} a manufacturer session. You can allow it in Settings under Advanced.</Bar>
       )}
       {ask && (
-        <Dialog
-          title="Allow extended diagnostic sessions?" onClose={() => setAsk(false)}
-          actions={
-            <>
-              <Button onClick={() => setAsk(false)}>Not now</Button>
-              <Button primary onClick={() => { setAsk(false); void allow({ ...sessions, extended: true }); }}>Allow for this connection</Button>
-            </>
-          }
-        >
-          <p>Some modules give these values only in this session. LKdiag still only reads, and ends the session when you disconnect.</p>
-          <p>Do this with the car standing still. Some modules may pause normal functions during such a session.</p>
-        </Dialog>
+        <SessionDialog onClose={() => setAsk(false)} onAllow={() => void allow({ ...sessions, extended: true })} />
       )}
     </>
   );

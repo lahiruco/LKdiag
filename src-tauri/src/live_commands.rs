@@ -9,13 +9,15 @@ use lkdiag_pid::{
     catalogue::{Blocked, SignalQuery},
     engine::{Engine, EngineConfig, ManufacturerSession, SessionPolicy, Transport, discovery::discover},
     live::{LiveBatch, LiveSession, LiveSignal, Pace, Sample, Worker},
+    scan::{self, About, ScanReport, ScanUpdate},
     sim::{Demo, Simulator},
-    store::{CsvOptions, Exported, LogInfo, LogStart, LogWriter, Store, WatchItem, Watchlist},
+    store::{CsvOptions, Exported, LogInfo, LogStart, LogWriter, Store, WatchItem, Watchlist, time},
 };
 use serde::{Deserialize, Serialize};
 use std::{
     collections::HashMap,
-    sync::{Arc, Mutex, MutexGuard, PoisonError},
+    path::PathBuf,
+    sync::{Arc, Mutex, MutexGuard, PoisonError, atomic::Ordering},
 };
 use tauri::{AppHandle, Manager, State, ipc::Channel};
 use ts_rs::TS;
@@ -28,6 +30,14 @@ pub struct Connection {
     sink: Sink,
     adapter: String,
     vehicle: i64,
+    demo: bool,
+}
+
+/// Kept after the connection ends, so that it can still be saved.
+pub struct LastScan {
+    report: ScanReport,
+    about: About,
+    slug: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -110,6 +120,12 @@ fn store(state: &AppState) -> Reply<MutexGuard<'_, Store>> {
     state.store.as_ref().map(|s| lock(s)).map_err(Clone::clone)
 }
 
+/// A running scan holds the connection, so it is stopped first.
+fn hang_up(state: &AppState) {
+    state.stop_scan.store(true, Ordering::Relaxed);
+    *lock(&state.connection) = None;
+}
+
 fn connected<T>(state: &AppState, f: impl FnOnce(&Connection) -> Reply<T>) -> Reply<T> {
     let open = lock(&state.connection);
     let none = || AppError { code: "not_connected", message: "No adapter is connected.".into() };
@@ -130,7 +146,7 @@ pub fn connect(
     slug: Option<String>,
     year: Option<i32>,
 ) -> Reply<(ConnectionInfo, Option<DemoVehicle>)> {
-    *lock(&state.connection) = None;
+    hang_up(&state);
     let mut demo = None;
     let transport: Box<dyn Transport> = match &to {
         ConnectTo::Demo => {
@@ -187,13 +203,13 @@ pub fn connect(
             let _ = c.send(batch);
         }
     });
-    *lock(&state.connection) = Some(Connection { worker, sink, adapter: name, vehicle });
+    *lock(&state.connection) = Some(Connection { worker, sink, adapter: name, vehicle, demo: demo.is_some() });
     Ok((info, demo))
 }
 
 #[tauri::command(async)]
 pub fn disconnect(state: State<AppState>) {
-    *lock(&state.connection) = None;
+    hang_up(&state);
 }
 
 #[tauri::command(async)]
@@ -303,23 +319,80 @@ pub fn log_delete(state: State<AppState>, id: i64) -> Reply<()> {
     Ok(store(&state)?.delete_log(id)?)
 }
 
+/// Looks for the modules of the chosen vehicle and reads their fault codes. Returns when the scan has ended.
+#[tauri::command(async)]
+pub fn scan_start(
+    state: State<AppState>,
+    slug: Option<String>,
+    year: Option<i32>,
+    include_shared: bool,
+    channel: Channel<ScanUpdate>,
+) -> Reply<ScanReport> {
+    let known = with(&state, |c| c.modules(slug.as_deref(), year, include_shared))?;
+    connected(&state, |c| {
+        if c.worker.call(|s| s.log().is_some())? {
+            let message = "A log is running. Stop it first, because a scan would leave a gap in it.";
+            return Err(AppError { code: "log_running", message: message.into() });
+        }
+        state.stop_scan.store(false, Ordering::Relaxed);
+        let stop = state.stop_scan.clone();
+        let report = c.worker.call(move |s| {
+            s.scan(known, &stop, |u| {
+                let _ = channel.send(u);
+            })
+        })?;
+        let about = About { adapter: c.adapter.clone(), demo: c.demo, ..About::default() };
+        *lock(&state.last_scan) = Some(LastScan { report: report.clone(), about, slug });
+        Ok(report)
+    })
+}
+
+/// Does not wait. `scan_start` then returns what was found so far.
+#[tauri::command(async)]
+pub fn scan_stop(state: State<AppState>) {
+    state.stop_scan.store(true, Ordering::Relaxed);
+}
+
+/// Saves the last scan as an HTML file in Documents/LKdiag. `when` is its local time, in words.
+#[tauri::command(async)]
+pub fn scan_save(app: AppHandle, state: State<AppState>, vehicle: String, when: String) -> Reply<String> {
+    let credit = with(&state, |c| c.info())?.attribution;
+    let last = lock(&state.last_scan);
+    let last =
+        last.as_ref().ok_or_else(|| AppError { code: "no_scan", message: "There is no scan to save.".into() })?;
+    let page = scan::html(&last.report, &About { vehicle, when, credit, ..last.about.clone() });
+    let day = time::now_iso().get(..19).unwrap_or_default().replace(':', "").replace('T', "-");
+    let name = format!("scan-{}-{day}", last.slug.as_deref().unwrap_or("standard"));
+    let path = free_path(&app, &name, &["html"])?;
+    std::fs::write(&path, page).map_err(|e| not_saved(e.to_string()))?;
+    Ok(path.to_string_lossy().into_owned())
+}
+
+fn not_saved(e: String) -> AppError {
+    AppError { code: "file", message: format!("The file could not be saved: {e}") }
+}
+
+/// A path in Documents/LKdiag that no earlier export uses with any of these endings. It has the first one.
+fn free_path(app: &AppHandle, name: &str, endings: &[&str]) -> Reply<PathBuf> {
+    let folder = app.path().document_dir().map_err(|e| not_saved(e.to_string()))?.join("LKdiag");
+    std::fs::create_dir_all(&folder).map_err(|e| not_saved(e.to_string()))?;
+    let free = |n: u32| {
+        let suffix = if n == 1 { String::new() } else { format!("-{n}") };
+        let path = |ending: &&str| folder.join(format!("{name}{suffix}.{ending}"));
+        endings.iter().all(|e| !path(e).exists()).then(|| path(&endings[0]))
+    };
+    Ok((1..).find_map(free).expect("some name is free"))
+}
+
 /// Saves a log as CSV and JSON in Documents/LKdiag. An earlier export is never overwritten.
 #[tauri::command(async)]
 pub fn export_csv(app: AppHandle, state: State<AppState>, id: i64, options: CsvOptions) -> Reply<Exported> {
     let attribution = with(&state, |c| c.info())?.attribution;
-    let no_folder = |e: String| AppError { code: "file", message: format!("The file could not be saved: {e}") };
-    let folder = app.path().document_dir().map_err(|e| no_folder(e.to_string()))?.join("LKdiag");
-    std::fs::create_dir_all(&folder).map_err(|e| no_folder(e.to_string()))?;
     let store = store(&state)?;
     let log = store.logs()?.into_iter().find(|l| l.id == id).ok_or(lkdiag_pid::store::StoreError::NoSuchLog)?;
     let day = log.started_at.get(..19).unwrap_or_default().replace(':', "").replace('T', "-");
     let name = format!("{}-{day}", log.slug.as_deref().unwrap_or("standard"));
-    let free = |n: &u32| {
-        let suffix = if *n == 1 { String::new() } else { format!("-{n}") };
-        let path = folder.join(format!("{name}{suffix}.csv"));
-        (!path.exists() && !path.with_extension("json").exists()).then_some(path)
-    };
-    let path = (1..).find_map(|n| free(&n)).expect("some name is free");
+    let path = free_path(&app, &name, &["csv", "json"])?;
     Ok(store.export_csv(id, &path, options, &attribution)?)
 }
 

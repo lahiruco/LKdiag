@@ -21,6 +21,7 @@ pub fn discover(engine: &mut Engine) -> Result<Option<StandardPids>, TransportEr
     let caps = engine.transport().capabilities().clone();
     let bitrates: Vec<Option<u32>> =
         if caps.bitrates.is_empty() { vec![None] } else { caps.bitrates.iter().copied().map(Some).collect() };
+    let first = bitrates.first().copied();
     for bitrate in bitrates {
         if let Some(b) = bitrate {
             engine.transport().set_bitrate(b)?;
@@ -34,6 +35,10 @@ pub fn discover(engine: &mut Engine) -> Result<Option<StandardPids>, TransportEr
                 return Ok(Some(StandardPids { bus, bitrate, modules }));
             }
         }
+    }
+    // Nothing answered. Go on at the usual speed, not at the last one tried.
+    if let Some(Some(b)) = first {
+        engine.transport().set_bitrate(b)?;
     }
     Ok(None)
 }
