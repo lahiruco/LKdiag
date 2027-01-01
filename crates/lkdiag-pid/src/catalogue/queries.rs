@@ -14,7 +14,7 @@ impl Catalogue {
             "SELECT (SELECT value FROM meta WHERE key='catalogue_version'), snapshot_date, name, url, licence, attribution,
                     (SELECT count(*) FROM make),
                     (SELECT count(*) FROM vehicle WHERE scope='model' AND has_signals=1 AND variant_of IS NULL),
-                    (SELECT count(*) FROM signal)
+                    (SELECT count(*) FROM signal), (SELECT count(*) FROM j1939_spn)
              FROM data_source ORDER BY id LIMIT 1",
             [],
             |r| {
@@ -29,6 +29,7 @@ impl Catalogue {
                     makes: r.get(6)?,
                     models_with_data: r.get(7)?,
                     signals: r.get(8)?,
+                    heavy_duty: r.get(9)?,
                 })
             },
         )?)

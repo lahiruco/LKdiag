@@ -36,6 +36,37 @@ impl Pace {
     }
 }
 
+/// How a signal reaches LKdiag.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SignalSource {
+    /// The standard services 01, 02 and 09.
+    Obd,
+    /// Service 22.
+    Uds,
+    /// Service 21, or any service on a K-line.
+    Kwp,
+    /// Sent by the vehicle on its own, so LKdiag listens instead of asking.
+    J1939,
+}
+
+impl SignalSource {
+    /// `None` for a service that LKdiag does not read.
+    pub fn of(transport: &str, service: u8) -> Option<Self> {
+        match (transport, service) {
+            ("j1939", _) => Some(Self::J1939),
+            ("kwp2000", _) | (_, 0x21) => Some(Self::Kwp),
+            (_, 0x01 | 0x02 | 0x09) => Some(Self::Obd),
+            (_, 0x22) => Some(Self::Uds),
+            _ => None,
+        }
+    }
+
+    /// Only asked signals take part in the polling schedule.
+    pub fn is_asked(self) -> bool {
+        self != Self::J1939
+    }
+}
+
 /// One reply, or one request without a usable reply. Never a repeated old value.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[ts(export, optional_fields)]

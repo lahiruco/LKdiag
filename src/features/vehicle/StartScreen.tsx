@@ -83,6 +83,7 @@ const YEARS = Array.from({ length: THIS_YEAR + 1 - 1996 + 1 }, (_, i) => THIS_YE
 function VehiclePicker() {
   const { vehicle, chooseVehicle, go, connection } = useApp();
   const makes = useLoad("makes", api.listMakes);
+  const info = useLoad("info", api.catalogueInfo);
   const [make, setMake] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
   const models = useLoad(`models ${make}`, () => (make ? api.listVehicles(make) : Promise.resolve([])));
@@ -125,6 +126,7 @@ function VehiclePicker() {
               </li>
             ))}
           </ul>
+          {info.state === "ready" && info.data.heavyDuty === 0 && <p className={css.heavy}>Heavy duty: no definitions installed</p>}
         </div>
         <div className={css.column}>
           {!make && (

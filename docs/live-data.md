@@ -73,7 +73,10 @@ extended addresses, 29-bit CAN or own flow control are missing, signals that nee
 
 ## Not verified
 
-- No real car and no real adapter yet.
+- No real car and no real adapter yet. The plan for it is in [first-car-test.md](first-car-test.md).
+- The app has not been used on a Mac yet. GitHub's Intel Mac builds it and runs the tests; the screens were looked at on Linux,
+  which uses another build of WebKit. Frame rate and memory on a Mac are not measured.
+- Bluetooth adapters are expected to work as serial ports. Not tried.
 - Modules with no reply ID in the source: an ELM327 then has to listen to the whole bus. On a busy bus this may end in
   `BUFFER FULL`. The app reports that; it does not guess a reply ID.
 - Three module entries use an extended address other than BMW's and give no tester address (6C8/48, 750/2A). The driver

@@ -20,6 +20,8 @@ pub struct CatalogueInfo {
     pub makes: u32,
     pub models_with_data: u32,
     pub signals: u32,
+    /// J1939 definitions. The pack has none.
+    pub heavy_duty: u32,
 }
 
 #[derive(Debug, Clone, Serialize, TS)]

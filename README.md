@@ -27,7 +27,8 @@ npm test
 - `src-tauri`: the app shell and its commands
 - `src`: the interface
 - `data/demo`: recorded replies of one car, for the demo vehicle (`tools/build_demo.py`)
-- `docs`: how the [catalogue](docs/pid-catalogue.md) and [live data](docs/live-data.md) work
+- `docs`: [catalogue](docs/pid-catalogue.md), [live data](docs/live-data.md), [what was built](docs/mapping.md),
+  [first test with a real car](docs/first-car-test.md) and [heavy duty](docs/heavy-duty.md)
 - `data/lkdiag-pid-pack`: the PID definitions, their audit and the recorded test replies
 
 ## Data credit

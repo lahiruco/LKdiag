@@ -3,7 +3,7 @@ use lkdiag_pid::{
     catalogue::{Catalogue, SignalQuery},
     decode::Quality,
     engine::{Bus, Engine, EngineConfig, SessionPolicy, discovery::discover},
-    live::{ChannelState, LiveBatch, LiveSession, LiveSignal, Pace, Sample, Worker},
+    live::{ChannelState, LiveBatch, LiveSession, LiveSignal, Pace, Sample, SignalSource, Worker},
     sim::{Demo, Fault, Simulator, VirtualCar},
     store::{CsvLayout, CsvOptions, LogStart, LogWriter, Store, WatchItem, time},
 };
@@ -376,6 +376,22 @@ fn watchlists_and_learned_reply_ids_are_kept() {
     store.delete_watchlist(id).unwrap();
     assert!(store.watchlists().unwrap().is_empty());
     std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// J1939 is listened to. Until that is built, such a signal says so and nothing is sent for it.
+#[test]
+fn a_signal_that_is_listened_to_is_never_asked() {
+    let c = common::open();
+    let mut heavy = signals(&c, 1, |_| true).remove(0);
+    assert_ne!(heavy.source, SignalSource::J1939);
+    heavy.source = SignalSource::J1939;
+    let mut s = session(demo().car);
+    s.set_signals(vec![heavy]);
+    s.step(s.now() + S).unwrap();
+    let b = s.take_batch();
+    assert!(b.samples.is_empty());
+    assert_eq!(b.states[0].state, ChannelState::Unavailable);
+    assert_eq!(c.info().unwrap().heavy_duty, 0);
 }
 
 /// In real time and on its own thread, as in the app.

@@ -1,5 +1,5 @@
 use super::{
-    ChannelState, ChannelStatus, HISTORY, LiveBatch, LiveStats, Pace, Sample,
+    ChannelState, ChannelStatus, HISTORY, LiveBatch, LiveStats, Pace, Sample, SignalSource,
     scheduler::{RequestKey, Scheduler},
 };
 use crate::{
@@ -25,6 +25,7 @@ pub struct LiveSignal {
     pub summary: SignalSummary,
     pub detail: SignalDetail,
     pub request: SignalRequest,
+    pub source: SignalSource,
 }
 
 impl LiveSignal {
@@ -32,7 +33,9 @@ impl LiveSignal {
         if summary.blocked.is_some() {
             return Err(CatalogueError::NoTransport);
         }
-        Ok(Self { detail: catalogue.get_signal(&summary.uid)?, request: catalogue.request(&summary.uid)?, summary })
+        let request = catalogue.request(&summary.uid)?;
+        let source = SignalSource::of(&summary.transport, request.service).ok_or(CatalogueError::NoTransport)?;
+        Ok(Self { detail: catalogue.get_signal(&summary.uid)?, request, source, summary })
     }
 }
 
@@ -136,6 +139,9 @@ impl LiveSession {
 
     /// The request for a signal, or why there is none.
     fn key(&self, s: &LiveSignal) -> Result<RequestKey, (ChannelState, &'static str)> {
+        if !s.source.is_asked() {
+            return Err((ChannelState::Unavailable, "LKdiag cannot listen to heavy vehicles yet."));
+        }
         let r = &s.request;
         let request = ReadRequest::read(r.service, &r.identifier)
             .map_err(|_| (ChannelState::Unavailable, "LKdiag does not send this kind of request."))?;

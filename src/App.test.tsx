@@ -20,7 +20,7 @@ const calls: [string, unknown][] = [];
 /** A backend with one make. `answers` replaces single commands. */
 function backend(answers: Record<string, (args: never) => unknown> = {}) {
   const all: Record<string, (args: never) => unknown> = {
-    catalogue_info: () => ({ catalogueVersion: "2027.01.01", signals: 27296, modelsWithData: 637, makes: 80, attribution: "From the OBDb." }),
+    catalogue_info: () => ({ catalogueVersion: "2027.01.01", signals: 27296, modelsWithData: 637, makes: 80, heavyDuty: 0, attribution: "From the OBDb." }),
     list_ports: () => [],
     list_makes: () => [{ slug: "test", name: "Testmake" }],
     list_vehicles: () => MODELS,
@@ -57,6 +57,7 @@ test("explains a catalogue that does not open", async () => {
 test("the picker tells the three states of a model apart", async () => {
   backend();
   render(<App />);
+  expect(await screen.findByText("Heavy duty: no definitions installed")).toBeTruthy();
   fireEvent.click(await button("Testmake"));
 
   const own = await button(/^Own/);
