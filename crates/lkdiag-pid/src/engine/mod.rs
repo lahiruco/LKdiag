@@ -11,7 +11,7 @@ mod run;
 pub mod transport;
 
 pub use address::{Address, Bus, ModuleKey};
-pub use allowlist::{ManufacturerSession, NotAllowed, OutFrame, ReadRequest, SessionPolicy};
+pub use allowlist::{FAULT_STATUS, ManufacturerSession, NotAllowed, OutFrame, ReadRequest, SessionPolicy};
 pub use exchange::{Answer, AnswerKind};
 pub use run::{Completed, Engine, EngineConfig, Outcome, Stats, Unavailable};
 pub use transport::{Capabilities, Event, Transport, TransportError};

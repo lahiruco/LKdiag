@@ -18,6 +18,8 @@ import type { LiveStarted } from "./types/LiveStarted.ts";
 import type { LogInfo } from "./types/LogInfo.ts";
 import type { LogState } from "./types/LogState.ts";
 import type { Sample } from "./types/Sample.ts";
+import type { ScanReport } from "./types/ScanReport.ts";
+import type { ScanUpdate } from "./types/ScanUpdate.ts";
 import type { SerialPort } from "./types/SerialPort.ts";
 import type { WatchItem } from "./types/WatchItem.ts";
 import type { Watchlist } from "./types/Watchlist.ts";
@@ -56,6 +58,12 @@ export const api = {
   liveStop: () => invoke<void>("live_stop"),
   liveHistory: (ch: number) => invoke<Sample[]>("live_history", { ch }),
   allowSessions: (extended: boolean, advanced: boolean) => invoke<void>("allow_sessions", { extended, advanced }),
+
+  /** Resolves when the scan has ended, also when it was stopped. */
+  scanStart: (slug: string | null, year: number | null, includeShared: boolean, onUpdate: (u: ScanUpdate) => void) =>
+    invoke<ScanReport>("scan_start", { slug, year, includeShared, channel: new Channel<ScanUpdate>(onUpdate) }),
+  scanStop: () => invoke<void>("scan_stop"),
+  scanSave: (vehicle: string, when: string) => invoke<string>("scan_save", { vehicle, when }),
 
   logStart: () => invoke<LogState>("log_start"),
   logStop: () => invoke<LogState | null>("log_stop"),

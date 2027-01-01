@@ -4,12 +4,15 @@ import type { ConnectTo } from "../features/live-data/types/ConnectTo.ts";
 import type { ConnectionInfo } from "../features/live-data/types/ConnectionInfo.ts";
 import type { LogState } from "../features/live-data/types/LogState.ts";
 import type { Pace } from "../features/live-data/types/Pace.ts";
+import type { ScannedModule } from "../features/live-data/types/ScannedModule.ts";
+import type { ScanReport } from "../features/live-data/types/ScanReport.ts";
+import type { ScanUpdate } from "../features/live-data/types/ScanUpdate.ts";
 import type { SignalSummary } from "../features/live-data/types/SignalSummary.ts";
 import type { Watchlist } from "../features/live-data/types/Watchlist.ts";
 import { LiveBuffer } from "../features/live/buffer.ts";
 import type { Limits } from "../features/live/status.ts";
 
-export type Screen = "start" | "signals" | "live" | "logs";
+export type Screen = "start" | "scan" | "signals" | "live" | "logs";
 export type LiveTab = "list" | "graphs" | "gauges";
 
 /** `slug: null` is standard OBD-II only. */
@@ -25,6 +28,18 @@ export type Connection =
   | { state: "connecting" }
   | { state: "on"; info: ConnectionInfo }
   | { state: "lost"; reason: string };
+
+/** The newest system scan. It stays on screen after the connection ends. */
+export interface Scan {
+  vehicle: string;
+  demo: boolean;
+  startedAt: number;
+  progress: Omit<ScanUpdate, "found"> | null;
+  /** What was found so far. */
+  modules: ScannedModule[];
+  /** Set when the scan has ended. */
+  report: ScanReport | null;
+}
 
 /** Signals of a saved list that the catalogue no longer has in this form. */
 export interface ChangedSignal {
@@ -46,6 +61,7 @@ interface AppStore {
   limits: Record<string, Limits>;
   sessions: { extended: boolean; advanced: boolean };
   log: (LogState & { startedAt: number }) | null;
+  scan: Scan | null;
   search: string;
   changed: ChangedSignal[];
   error: AppError | null;
@@ -67,6 +83,8 @@ interface AppStore {
   allow: (s: { extended: boolean; advanced: boolean }) => Promise<void>;
   startLog: () => Promise<void>;
   stopLog: () => Promise<void>;
+  startScan: (wholeMake: boolean) => Promise<void>;
+  stopScan: () => void;
   dismiss: () => void;
 }
 
@@ -82,7 +100,8 @@ export const useApp = create<AppStore>()((set, get) => {
   let sending = false;
   let waiting = false;
   async function sync(): Promise<void> {
-    if (get().connection.state !== "on") return;
+    // A scan has the adapter for itself. The newest choice is sent when it ends.
+    if (get().connection.state !== "on" || scanning(get())) return;
     if (sending) {
       waiting = true;
       return;
@@ -123,6 +142,7 @@ export const useApp = create<AppStore>()((set, get) => {
     limits: {},
     sessions: { extended: false, advanced: false },
     log: null,
+    scan: null,
     search: "",
     changed: [],
     error: null,
@@ -258,6 +278,31 @@ export const useApp = create<AppStore>()((set, get) => {
         fail(e);
       }
     },
+    startScan: async (wholeMake) => {
+      const { vehicle, connection } = get();
+      if (connection.state !== "on" || scanning(get())) return;
+      const scan: Scan = {
+        vehicle: vehicleTitle(vehicle), demo: connection.info.demo, startedAt: Date.now(), progress: null, modules: [], report: null,
+      };
+      set({ scan, error: null });
+      // Answers of an older scan must not change a newer one.
+      const change = (f: (s: Scan) => Partial<Scan>) => {
+        const now = get().scan;
+        if (now?.startedAt === scan.startedAt) set({ scan: { ...now, ...f(now) } });
+      };
+      try {
+        const report = await api.scanStart(vehicle?.slug ?? null, vehicle?.year ?? null, wholeMake, ({ found, ...progress }) =>
+          change((s) => ({ progress, modules: found ? [...s.modules, found] : s.modules })),
+        );
+        change(() => ({ report, modules: report.modules, progress: null }));
+      } catch (e) {
+        if (get().scan?.startedAt === scan.startedAt) set({ scan: null });
+        fail(e);
+      }
+      void sync();
+    },
+    stopScan: () => void api.scanStop().catch(fail),
+
     stopLog: async () => {
       try {
         const end = await api.logStop();
@@ -274,6 +319,14 @@ export const useApp = create<AppStore>()((set, get) => {
     dismiss: () => set({ error: null, notice: null }),
   };
 });
+
+export const scanning = (s: { scan: Scan | null }): boolean => s.scan !== null && s.scan.report === null;
+
+/** "Ford F-150 2023" */
+export function vehicleTitle(v: ChosenVehicle | null): string {
+  if (!v) return "Standard OBD-II";
+  return v.year ? `${v.name} ${v.year}` : v.name;
+}
 
 /** "Ford F-150" for the slug "ford-f-150". A slug that the catalogue no longer has stays as it is. */
 export async function vehicleName(slug: string): Promise<string> {

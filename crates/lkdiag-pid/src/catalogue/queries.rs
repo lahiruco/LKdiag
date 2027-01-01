@@ -347,6 +347,55 @@ impl Catalogue {
         parse().ok().flatten().ok_or(CatalogueError::NoTransport)
     }
 
+    /// Every module on CAN that the lists of this vehicle mention, the model's own first. Broadcast addresses are left out.
+    pub fn modules(&self, slug: Option<&str>, year: Option<i32>, include_shared: bool) -> Result<Vec<KnownModule>> {
+        let mut out: Vec<KnownModule> = Vec::new();
+        let mut st = self.db.prepare_cached(
+            "SELECT a.transport, a.tx_id, a.rx_id, a.ext_addr, a.tester_addr, max(vs.ecu_label), max(c.force_flow_control)
+             FROM vehicle_signal vs CROSS JOIN signal s ON s.id=vs.signal_id CROSS JOIN command c ON c.id=s.command_id
+             CROSS JOIN ecu_address a ON a.id=c.address_id
+             WHERE vs.vehicle_id=?1 AND a.transport IN ('can11','can29')
+               AND (?2 IS NULL OR vs.year_filter IS NULL OR year_match(vs.year_filter, ?2))
+             GROUP BY a.id ORDER BY a.transport, a.tx_id, a.ext_addr, a.rx_id",
+        )?;
+        for list in self.resolve_vehicle(slug, year, include_shared)? {
+            if list.role == ListRole::Standard {
+                continue; // these are found by asking the car
+            }
+            let mut rows = st.query((list.vehicle_id, year))?;
+            while let Some(r) = rows.next()? {
+                let hex = |i: usize| -> rusqlite::Result<Option<u32>> {
+                    let text: Option<String> = r.get(i)?;
+                    Ok(text.and_then(|t| u32::from_str_radix(&t, 16).ok()))
+                };
+                let bus = if r.get_ref(0)?.as_str().map_err(rusqlite::Error::from)? == "can29" {
+                    Bus::Can29
+                } else {
+                    Bus::Can11
+                };
+                let Some(tx) = hex(1)? else { continue };
+                let to = Address {
+                    ext: hex(3)?.map(|b| b as u8),
+                    tester: hex(4)?.map(|b| b as u8),
+                    force_flow_control: r.get(6)?,
+                    ..Address::new(bus, tx, None)
+                };
+                if to.is_functional() {
+                    continue;
+                }
+                let (reply, name): (_, Option<String>) = (hex(2)?, r.get(5)?);
+                match out.iter_mut().find(|m| m.key() == to.module()) {
+                    Some(m) => {
+                        m.replies.extend(reply.filter(|rx| !m.replies.contains(rx)));
+                        m.name = m.name.take().or(name);
+                    }
+                    None => out.push(KnownModule { to, replies: reply.into_iter().collect(), name, list: list.role }),
+                }
+            }
+        }
+        Ok(out)
+    }
+
     /// Flags of these signals. Flags that belong to one vehicle count only when it is in `lists`.
     fn flags(&self, ids: &[i64], lists: &[ResolvedList]) -> Result<HashMap<i64, Vec<Flag>>> {
         let mut out: HashMap<i64, Vec<Flag>> = HashMap::new();

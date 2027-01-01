@@ -10,7 +10,7 @@ use lkdiag_pid::{
 use std::{
     collections::{BTreeMap, HashMap},
     path::PathBuf,
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, atomic::AtomicBool},
     time::{Duration, Instant},
 };
 
@@ -417,4 +417,25 @@ fn the_worker_streams_at_most_fifteen_batches_per_second() {
     let most = started.elapsed().as_secs_f64() * 15.0 + 2.0;
     let b = batches.lock().unwrap();
     assert!(b.len() >= 8 && b.len() as f64 <= most, "{} batches, at most {most}", b.len());
+}
+
+/// Polling waits for a scan, and goes on after it.
+#[test]
+fn a_scan_takes_its_turn_between_live_values() {
+    let c = common::open();
+    let demo = demo();
+    let known = c.modules(Some(&demo.vehicle), Some(demo.year), false).unwrap();
+    let mut s = session(demo.car);
+    let pool = signals(&c, 20, |s| s.summary.send_id == "7E0");
+    let signal = pool.into_iter().find(|x| answers(&mut s, x)).unwrap();
+    let mut updates = 0;
+    let r = s.scan(known, &AtomicBool::new(false), |_| updates += 1);
+    assert!(r.modules.len() >= 3 && updates > r.modules.len());
+    assert!(s.take_batch().samples.is_empty(), "nothing old is sent as new");
+    // The next value comes when the signal's own interval is over.
+    let until = s.now() + Duration::from_secs_f64(signal.summary.poll_interval_s) + S;
+    while s.now() < until {
+        s.step(until).unwrap();
+    }
+    assert!(s.take_batch().samples.iter().any(|x| x.q == Quality::Ok));
 }

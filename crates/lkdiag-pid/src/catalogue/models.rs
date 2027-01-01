@@ -1,7 +1,7 @@
 //! What the catalogue returns. Serialised in camelCase; TypeScript types are generated from here.
 use crate::{
     decode::{DecodeSpec, Labels},
-    engine::Address,
+    engine::{Address, ModuleKey},
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -245,4 +245,23 @@ pub struct SignalRequest {
     /// Diagnostic session the module must be in. `None` for the default one.
     pub session: Option<u8>,
     pub definition: Definition,
+}
+
+/// A module that the lists of a vehicle mention.
+#[derive(Debug, Clone, PartialEq)]
+pub struct KnownModule {
+    /// Without a reply ID. Those are in `replies`.
+    pub to: Address,
+    /// Every reply ID the lists give for it. Empty: the source gives none.
+    pub replies: Vec<u32>,
+    /// What the source calls it.
+    pub name: Option<String>,
+    /// The surest list it is in.
+    pub list: ListRole,
+}
+
+impl KnownModule {
+    pub fn key(&self) -> ModuleKey {
+        self.to.module()
+    }
 }

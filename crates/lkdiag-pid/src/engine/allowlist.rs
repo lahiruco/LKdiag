@@ -36,12 +36,20 @@ impl SessionPolicy {
     }
 }
 
+/// Which fault codes service 19 is asked for: failing now (01), pending (04) or confirmed (08). Codes that only say
+/// "not tested yet" stay out.
+pub const FAULT_STATUS: u8 = 0x0D;
+
 /// May this payload (service byte first) leave the app? Lengths are exact, so nothing can ride along.
 pub fn is_allowed(payload: &[u8], policy: &SessionPolicy) -> bool {
     match payload {
         [0x01, pids @ ..] => (1..=6).contains(&pids.len()),
         [0x02, _, _] | [0x09 | 0x21, _] => true,
         [0x22, dids @ ..] => matches!(dids.len(), 2 | 4 | 6),
+        // Fault codes, for the system scan. These read the fault memory; clearing it is 04 and 14, which stay blocked.
+        [0x03 | 0x07 | 0x0A] => true,
+        [0x19, 0x01 | 0x02, FAULT_STATUS] => true,
+        [0x18, 0x02, 0xFF, 0x00] => true,
         [0x3E, 0x00 | 0x80] => true,
         [0x10, session] => policy.allows(*session),
         _ => false,
@@ -79,6 +87,11 @@ impl ReadRequest {
     /// What a positive reply starts with: service + 0x40, then the identifier.
     pub fn echo(&self) -> Vec<u8> {
         let mut e = self.payload.clone();
+        match e[0] {
+            0x19 => e.truncate(2), // the status mask is not repeated
+            0x18 => e.truncate(1), // the number of codes follows at once
+            _ => {}
+        }
         e[0] = e[0].wrapping_add(0x40);
         e
     }
@@ -147,6 +160,9 @@ mod tests {
         let Some((&service, rest)) = p.split_first() else { return false };
         match service {
             0x01 | 0x02 | 0x09 | 0x21 | 0x22 => !rest.is_empty(),
+            0x03 | 0x07 | 0x0A => rest.is_empty(),
+            0x19 => rest == [0x01, 0x0D] || rest == [0x02, 0x0D],
+            0x18 => rest == [0x02, 0xFF, 0x00],
             0x3E => rest == [0x00] || rest == [0x80],
             0x10 => [[0x01], [0x03], [0xC0], [0x92]].iter().any(|s| rest == s),
             _ => false,
@@ -158,7 +174,7 @@ mod tests {
         #[test]
         fn nothing_but_reads_passes(p in prop_oneof![
             prop::collection::vec(any::<u8>(), 0..10),
-            (prop::sample::select(vec![0x01u8, 0x02, 0x09, 0x10, 0x21, 0x22, 0x3E]), prop::collection::vec(any::<u8>(), 0..9))
+            (prop::sample::select(vec![0x01u8, 0x02, 0x03, 0x07, 0x09, 0x0A, 0x10, 0x18, 0x19, 0x21, 0x22, 0x3E]), prop::collection::vec(any::<u8>(), 0..9))
                 .prop_map(|(s, mut v)| { v.insert(0, s); v }),
         ]) {
             if let Ok(r) = ReadRequest::new(&p, &everything()) {
@@ -186,6 +202,20 @@ mod tests {
         }
         for s in [0x03, 0xC0, 0x92] {
             assert!(ReadRequest::new(&[0x10, s], &SessionPolicy::default()).is_err(), "needs consent");
+        }
+    }
+
+    #[test]
+    fn fault_codes_are_read_in_exactly_these_ways() {
+        let none = SessionPolicy::default();
+        let echo = |p: &[u8]| ReadRequest::new(p, &none).unwrap().echo();
+        assert_eq!(echo(&[0x03]), [0x43]);
+        assert_eq!(echo(&[0x19, 0x02, 0x0D]), [0x59, 0x02]);
+        assert_eq!(echo(&[0x18, 0x02, 0xFF, 0x00]), [0x58]);
+        let blocked: [&[u8]; 6] =
+            [&[0x19, 0x02], &[0x19, 0x02, 0xFF], &[0x19, 0x06, 1, 2, 3, 4], &[0x18, 0, 0xFF, 0], &[0x03, 1], &[0x04]];
+        for p in blocked {
+            assert!(ReadRequest::new(p, &everything()).is_err(), "{p:02X?}");
         }
     }
 

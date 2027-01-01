@@ -5,7 +5,7 @@ mod live_commands;
 use lkdiag_pid::{catalogue::Catalogue, store::Store};
 use std::{
     path::PathBuf,
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, atomic::AtomicBool},
 };
 use tauri::{Manager, path::BaseDirectory};
 
@@ -16,6 +16,9 @@ pub struct AppState {
     store_path: PathBuf,
     demo_path: PathBuf,
     connection: Mutex<Option<live_commands::Connection>>,
+    /// Set to end a running scan.
+    stop_scan: Arc<AtomicBool>,
+    last_scan: Mutex<Option<live_commands::LastScan>>,
 }
 
 fn main() {
@@ -35,7 +38,15 @@ fn main() {
                 tracing::error!(code = e.code, "{}", e.message);
             }
             let demo_path = app.path().resolve("demo-vehicle.json", BaseDirectory::Resource)?;
-            app.manage(AppState { catalogue, store, store_path, demo_path, connection: Mutex::new(None) });
+            app.manage(AppState {
+                catalogue,
+                store,
+                store_path,
+                demo_path,
+                connection: Mutex::default(),
+                stop_scan: Arc::default(),
+                last_scan: Mutex::default(),
+            });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -61,6 +72,9 @@ fn main() {
             live_commands::log_list,
             live_commands::log_delete,
             live_commands::export_csv,
+            live_commands::scan_start,
+            live_commands::scan_stop,
+            live_commands::scan_save,
             live_commands::watchlist_list,
             live_commands::watchlist_save,
             live_commands::watchlist_delete,
