@@ -1,0 +1,8 @@
+.logs { flex: 1; min-height: 0; overflow-y: auto; padding: calc(3 * var(--space)); }
+.logs h1 { margin: 0 0 4px; font-size: var(--size-l); font-weight: 600; }
+.hint { margin: 0 0 calc(2 * var(--space)); color: var(--text-2); }
+.logs ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.logs li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space) calc(2 * var(--space)); padding: 12px 0; border-bottom: 1px solid var(--line); }
+.logs li > div { flex: 1 1 260px; }
+.logs small { display: block; color: var(--text-2); font-size: var(--size-s); }
+.path { overflow-wrap: anywhere; user-select: text; }

@@ -22,6 +22,8 @@ pub(super) struct Slot {
     pub to: Address,
     pub channels: Vec<u32>,
     wanted: Duration,
+    /// The interval in use, after pace and stretch.
+    interval: Duration,
     pub focus: bool,
     pub health: RequestHealth,
     pub in_flight: Option<u64>,
@@ -54,6 +56,7 @@ impl Scheduler {
                     key,
                     channels: Vec::new(),
                     wanted: interval,
+                    interval,
                     focus: false,
                     health: RequestHealth::default(),
                     in_flight: None,
@@ -113,6 +116,7 @@ impl Scheduler {
         let interval = self.base(&self.slots[i]).mul_f64(stretch);
         let s = &mut self.slots[i];
         s.in_flight = None;
+        s.interval = interval;
         let took = at.saturating_sub(s.sent_at);
         s.cost = Some(s.cost.map_or(took, |c| (c * 7 + took) / 8));
         // Counted from when it was sent, so the wait for the reply does not lengthen the interval.
@@ -133,7 +137,8 @@ impl Scheduler {
             return 0.0;
         }
         let gap = (*last - *first).as_secs_f64() / gaps as f64;
-        let silent = now.saturating_sub(*last).as_secs_f64();
-        if silent > 3.0 * gap { 0.0 } else { 1.0 / gap }
+        let silent = now.saturating_sub(*last);
+        // The first answers after a change can come close together, so the wanted interval counts too.
+        if silent > (s.interval * 2).max(Duration::from_secs_f64(3.0 * gap)) { 0.0 } else { 1.0 / gap }
     }
 }

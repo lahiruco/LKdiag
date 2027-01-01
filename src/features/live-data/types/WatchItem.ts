@@ -2,6 +2,10 @@
 
 export type WatchItem = { uid: string, 
 /**
+ * Name and identifier when it was saved, to find a successor if the definition changes.
+ */
+name: string, identifier: string, 
+/**
  * "row", "gauge" or "graph".
  */
 widget: string, 

@@ -1,0 +1,68 @@
+.board { position: relative; flex: 1; min-height: 0; display: flex; }
+.work { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--space)); padding: 12px calc(3 * var(--space)); }
+.rate { margin: 0; color: var(--text-2); font-size: var(--size-s); }
+.list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 200px) 120px 130px 92px; align-items: center; gap: calc(2 * var(--space)); width: 100%; min-height: 60px; padding: 6px calc(3 * var(--space)); border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.row:hover { background: rgb(255 255 255 / 5%); }
+.row:focus-visible { outline-offset: -3px; }
+.row[aria-pressed="true"] { background: rgb(255 255 255 / 10%); }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name small { display: block; overflow: hidden; color: var(--text-2); font-size: var(--size-s); text-overflow: ellipsis; }
+.value { text-align: right; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.value b { color: var(--text); font-size: var(--size-l); font-weight: 600; }
+.value.long b { font-size: var(--size-m); }
+.big { color: var(--text-2); overflow-wrap: anywhere; }
+.big b { color: var(--text); font-size: var(--size-xl); font-weight: 600; line-height: 1.2; }
+.big.long b { font-size: var(--size-l); }
+.hz { color: var(--text-2); font-size: var(--size-s); text-align: right; white-space: nowrap; }
+.graphs { padding-bottom: calc(2 * var(--space)); }
+
+.silent { margin: 0 calc(3 * var(--space)) 12px; }
+.graphs .tools { padding-top: 0; }
+.chart { margin: 0 calc(3 * var(--space)) calc(2 * var(--space)); padding: 12px; border-radius: var(--radius-control); background: var(--well); }
+.chart figcaption { display: flex; flex-wrap: wrap; gap: 4px calc(2 * var(--space)); margin: 0 0 var(--space) 4px; color: var(--text-2); font-size: var(--size-s); }
+.chart figcaption b { color: var(--text); font-weight: 600; }
+.chart figcaption i { display: inline-block; width: 12px; height: 3px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
+.chart :global(.u-select) { background: rgb(255 255 255 / 12%); }
+.chart :global(.u-cursor-x), .chart :global(.u-cursor-y) { border-color: rgb(255 255 255 / 45%); }
+.back { display: flex; align-items: center; gap: var(--space); color: var(--text-2); font-size: var(--size-s); }
+.back input { width: 180px; accent-color: #fff; }
+.gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: calc(2 * var(--space)); padding: 0 calc(3 * var(--space)) calc(3 * var(--space)); }
+.gauge { position: relative; display: flex; flex-direction: column; min-width: 0; padding: calc(2 * var(--space)); border: 1px solid transparent; border-radius: var(--radius-control); background: var(--well); color: var(--text); font: inherit; cursor: pointer; }
+.gauge[aria-pressed="true"] { border-color: rgb(255 255 255 / 45%); }
+.gaugeName { overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.gauge svg { width: 100%; margin-top: var(--space); }
+.gauge svg path { fill: none; stroke-width: 8; stroke-linecap: round; }
+.gauge svg .track { stroke: rgb(255 255 255 / 14%); }
+.gauge svg .fill { stroke: #fff; }
+.gauge svg .zone { stroke: var(--alert); stroke-width: 3; stroke-linecap: butt; }
+.gauge svg text { fill: #b8b4af; font-size: 12px; }
+.gaugeValue { position: absolute; top: 47%; right: 20%; left: 20%; transform: translateY(-40%); text-align: center; line-height: 1.25; }
+.gaugeValue .big { display: grid; }
+.gaugeValue .big b { font-size: 30px; }
+.gaugeValue .long b { font-size: var(--size-m); }
+.gaugeFoot { display: flex; align-items: center; justify-content: space-between; gap: var(--space); margin-top: var(--space); }
+.gaugeFoot small { color: var(--text-2); font-size: var(--size-s); text-align: right; }
+.card { flex: none; display: flex; flex-direction: column; gap: 12px; width: 340px; padding: calc(3 * var(--space)); overflow-y: auto; border-left: 1px solid var(--line); background: var(--card); }
+.card > * { flex: none; }
+.card header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space); }
+.card h2 { margin: 0; font-size: var(--size-m); font-weight: 600; overflow-wrap: anywhere; }
+.card .chart { margin: 0; padding: 12px 6px; }
+.cardTrend { padding: 8px 0 0; border-radius: var(--radius-control); background: var(--well); line-height: 0; }
+.facts { margin: 0; font-size: var(--size-s); }
+.facts div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.facts dt { flex: none; color: var(--text-2); }
+.facts dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.note, .alert { margin: 0; padding: 10px 12px; border-radius: var(--radius-control); background: var(--well); font-size: var(--size-s); overflow-wrap: anywhere; }
+.note p { margin: 0 0 4px; }
+.alert { color: var(--alert); }
+.source { margin: 0; color: var(--text-2); font-size: var(--size-s); overflow-wrap: anywhere; user-select: text; }
+.labels { font-size: var(--size-s); }
+.labels summary { cursor: pointer; }
+.limits { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); margin: 0; padding: 0; border: 0; }
+.limits legend { margin-bottom: 6px; color: var(--text-2); font-size: var(--size-s); }
+.limits p { grid-column: 1 / -1; margin: 0; color: var(--alert); font-size: var(--size-s); }
+.sheet { position: absolute; top: 0; right: 0; bottom: 0; z-index: 2; display: flex; box-shadow: -12px 0 32px rgb(0 0 0 / 35%); animation: slide 180ms ease-out; }
+@keyframes slide { from { opacity: 0; transform: translateX(24px); } }
+@media (max-width: 1180px) { .row { grid-template-columns: minmax(0, 1fr) 110px 56px 118px 78px; gap: 12px; } .row canvas { width: 56px !important; } .row .name { white-space: normal; } }

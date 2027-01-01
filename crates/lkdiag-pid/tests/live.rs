@@ -3,7 +3,7 @@ use lkdiag_pid::{
     catalogue::{Catalogue, SignalQuery},
     decode::Quality,
     engine::{Bus, Engine, EngineConfig, SessionPolicy, discovery::discover},
-    live::{ChannelState, LiveSession, LiveSignal, Pace, Sample, Worker},
+    live::{ChannelState, LiveBatch, LiveSession, LiveSignal, Pace, Sample, Worker},
     sim::{Demo, Fault, Simulator, VirtualCar},
     store::{CsvLayout, CsvOptions, LogStart, LogWriter, Store, WatchItem, time},
 };
@@ -11,7 +11,7 @@ use std::{
     collections::{BTreeMap, HashMap},
     path::PathBuf,
     sync::{Arc, Mutex},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 const S: Duration = Duration::from_secs(1);
@@ -350,7 +350,14 @@ fn watchlists_and_learned_reply_ids_are_kept() {
     let dir = temp("store");
     let db = dir.join("user.sqlite");
     let mut store = Store::open(&db).unwrap();
-    let item = |uid: &str| WatchItem { uid: uid.into(), widget: "graph".into(), low: None, high: Some(90.0) };
+    let item = |uid: &str| WatchItem {
+        uid: uid.into(),
+        name: "N".into(),
+        identifier: "0C".into(),
+        widget: "graph".into(),
+        low: None,
+        high: Some(90.0),
+    };
     let id = store.save_watchlist(None, "Battery", Some("kia-ev6"), &[item("b"), item("a")]).unwrap();
     store.save_watchlist(Some(id), "Battery 2", Some("kia-ev6"), &[item("c"), item("a")]).unwrap();
     let v = store.vehicle(Some("kia-ev6"), None).unwrap();
@@ -383,9 +390,15 @@ fn the_worker_streams_at_most_fifteen_batches_per_second() {
     let worker =
         Worker::start(LiveSession::new(engine, pids, HashMap::new()), move |_, b| sink.lock().unwrap().push(b));
     assert_eq!(worker.call(move |s| s.set_signals(chosen).len()).unwrap(), 40);
-    std::thread::sleep(S * 2);
+    // A busy computer sleeps longer than asked, so this waits for the samples and checks the rate against the real time.
+    let started = Instant::now();
+    let samples = |b: &[LiveBatch]| b.iter().map(|b| b.samples.len()).sum::<usize>();
+    while started.elapsed() < S * 2 || samples(&batches.lock().unwrap()) <= 40 {
+        assert!(started.elapsed() < S * 30, "only {} samples", samples(&batches.lock().unwrap()));
+        std::thread::sleep(S / 20);
+    }
     drop(worker);
+    let most = started.elapsed().as_secs_f64() * 15.0 + 2.0;
     let b = batches.lock().unwrap();
-    assert!((8..=31).contains(&b.len()), "{}", b.len());
-    assert!(b.iter().map(|b| b.samples.len()).sum::<usize>() > 40);
+    assert!(b.len() >= 8 && b.len() as f64 <= most, "{} batches, at most {most}", b.len());
 }

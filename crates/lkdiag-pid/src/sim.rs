@@ -28,6 +28,8 @@ const FRAME_SPACING: Duration = Duration::from_millis(1);
 #[derive(Default)]
 pub struct VirtualCar {
     recordings: HashMap<Key, VecDeque<Vec<Frame>>>,
+    /// How long one recorded reply is repeated before the next one is used. Zero: the next one every time.
+    pub dwell: Duration,
     faults: HashMap<Key, VecDeque<Fault>>,
     /// Scheduled frames, by time and then by order.
     queue: BTreeMap<(Duration, u64), (Bus, Frame)>,
@@ -98,6 +100,9 @@ impl Demo {
             car.record(&to, &hex(&r.request)?, frames.collect::<Result<_, DemoError>>()?);
         }
         car.add_support_masks(Bus::Can11);
+        // The file holds a few separate moments of the car, not a drive. Jumping between them on every request would
+        // look like a wild signal, and values in between would be invented.
+        car.dwell = Duration::from_secs(15);
         Ok(Self { vehicle: file.vehicle, year: file.year, car })
     }
 }
@@ -190,7 +195,9 @@ impl VirtualCar {
             let frame = single(from, *ext, &[0x50, *session, 0x00, 0x32, 0x01, 0xF4]);
             return self.schedule(at, bus, vec![frame]);
         }
-        let Some(mut frames) = self.recordings.get(&key).and_then(|r| r.front()).cloned() else { return };
+        let Some(replies) = self.recordings.get(&key) else { return };
+        let turn = if self.dwell.is_zero() { 0 } else { (now.as_millis() / self.dwell.as_millis()) as usize };
+        let Some(mut frames) = replies.get(turn % replies.len().max(1)).cloned() else { return };
         let from = frames.first().map_or(0, |f| f.0);
         let refuse = |nrc| single(from, *ext, &[0x7F, payload[0], nrc]);
         if let Some(need) = self.needs_session.get(&key)
@@ -227,7 +234,7 @@ impl VirtualCar {
             }
         }
         self.schedule(at + delay, bus, now_);
-        if let Some(r) = self.recordings.get_mut(&key) {
+        if let (true, Some(r)) = (self.dwell.is_zero(), self.recordings.get_mut(&key)) {
             r.rotate_left(1);
         }
     }

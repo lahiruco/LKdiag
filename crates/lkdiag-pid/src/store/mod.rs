@@ -53,6 +53,9 @@ pub struct Store {
 #[serde(rename_all = "camelCase")]
 pub struct WatchItem {
     pub uid: String,
+    /// Name and identifier when it was saved, to find a successor if the definition changes.
+    pub name: String,
+    pub identifier: String,
     /// "row", "gauge" or "graph".
     pub widget: String,
     /// Limits the user has set. LKdiag never sets any.
@@ -191,7 +194,7 @@ impl Store {
         let mut st =
             self.db.prepare("SELECT id, name, catalogue_slug FROM watchlist ORDER BY name COLLATE NOCASE, id")?;
         let mut items = self.db.prepare(
-            "SELECT signal_uid, widget, low, high FROM watchlist_item WHERE watchlist_id=?1 ORDER BY position",
+            "SELECT signal_uid, name, identifier, widget, low, high FROM watchlist_item WHERE watchlist_id=?1 ORDER BY position",
         )?;
         let lists =
             st.query_map([], |r| Ok(Watchlist { id: r.get(0)?, name: r.get(1)?, slug: r.get(2)?, items: vec![] }))?;
@@ -199,7 +202,14 @@ impl Store {
             .map(|l| {
                 let mut l = l?;
                 let rows = items.query_map([l.id], |r| {
-                    Ok(WatchItem { uid: r.get(0)?, widget: r.get(1)?, low: r.get(2)?, high: r.get(3)? })
+                    Ok(WatchItem {
+                        uid: r.get(0)?,
+                        name: r.get(1)?,
+                        identifier: r.get(2)?,
+                        widget: r.get(3)?,
+                        low: r.get(4)?,
+                        high: r.get(5)?,
+                    })
                 })?;
                 l.items = rows.collect::<rusqlite::Result<_>>()?;
                 Ok(l)
@@ -232,8 +242,8 @@ impl Store {
         };
         for (i, item) in items.iter().enumerate() {
             t.execute(
-                "INSERT INTO watchlist_item VALUES(?1,?2,?3,?4,?5,?6)",
-                (id, &item.uid, i as i64, &item.widget, item.low, item.high),
+                "INSERT INTO watchlist_item VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",
+                (id, &item.uid, &item.name, &item.identifier, i as i64, &item.widget, item.low, item.high),
             )?;
         }
         t.commit()?;

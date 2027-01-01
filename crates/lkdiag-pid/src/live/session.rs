@@ -158,6 +158,9 @@ impl LiveSession {
     }
 
     pub fn set_pace(&mut self, pace: Pace) {
+        if self.scheduler.pace == pace {
+            return;
+        }
         self.scheduler.pace = pace;
         // A long wait that was set at the old pace must not hold back the new one.
         let now = self.now();

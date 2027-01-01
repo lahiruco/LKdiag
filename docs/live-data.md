@@ -42,11 +42,23 @@ the last half second is lost. A VIN is never read or stored.
 Exports go to `Documents/LKdiag` as CSV with a JSON file beside it. In the wide layout, values with a text label show the
 label. Times are UTC.
 
+## Screens (`src`)
+
+- Samples stay outside React (`features/live/buffer.ts`), ten minutes per signal. Only rows whose signal changed render.
+- Charts use uPlot. Signals with the same unit share a chart. A chart draws at most the lowest and highest sample of every
+  two pixels, so short peaks stay visible, and charts take turns so that none holds up a frame. A failed reading is a gap.
+- The alert colour needs a limit that the user has set. A gauge uses the user's limits, else the declared range if it is
+  realistic for the unit, else the range seen so far. The source of the scale is always named.
+
+Measured on 1 January 2027 with the release build on a Linux server without a graphics card, **not on a Mac**: eight graphs
+with 15 updates per second each ran at 81, 73 and 70 frames per second for the 30 s, 2 min and 10 min windows (slowest 1%:
+20 to 28 ms per frame). The longest list, Renault Captur, scrolled with no frame over 19 ms and no empty rows.
+
 ## Adapters
 
 | Adapter | State |
 |---|---|
-| Demo vehicle (`sim.rs`, `data/demo`) | replays recorded replies of one 2023 Ford F-150; its values are not live |
+| Demo vehicle (`sim.rs`, `data/demo`) | replays recorded replies of one 2023 Ford F-150, each for 15 seconds; its values are not live |
 | ELM327 and STN/OBDLink (`crates/lkdiag-adapters`) | tested against two simulated adapters, **not yet with a real one** |
 
 To try a real adapter without the app:

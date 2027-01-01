@@ -3,7 +3,7 @@ PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
 CREATE TABLE user_vehicle(id INTEGER PRIMARY KEY, nickname TEXT, catalogue_slug TEXT, model_year INTEGER, vin_last6 TEXT, created_at TEXT NOT NULL);
 CREATE TABLE watchlist(id INTEGER PRIMARY KEY, name TEXT NOT NULL, catalogue_slug TEXT, created_at TEXT NOT NULL);
 CREATE TABLE watchlist_item(watchlist_id INTEGER NOT NULL REFERENCES watchlist(id) ON DELETE CASCADE, signal_uid TEXT NOT NULL,
-  position INTEGER NOT NULL, widget TEXT NOT NULL DEFAULT 'row' CHECK(widget IN('row','gauge','graph')), low REAL, high REAL,
+  name TEXT NOT NULL, identifier TEXT NOT NULL, position INTEGER NOT NULL, widget TEXT NOT NULL DEFAULT 'row' CHECK(widget IN('row','gauge','graph')), low REAL, high REAL,
   PRIMARY KEY(watchlist_id,signal_uid)) WITHOUT ROWID;
 CREATE TABLE ecu_capability(user_vehicle_id INTEGER NOT NULL REFERENCES user_vehicle(id) ON DELETE CASCADE, signal_uid TEXT NOT NULL,
   result TEXT NOT NULL CHECK(result IN('answers','no_reply','refused')), nrc TEXT, checked_at TEXT NOT NULL,
